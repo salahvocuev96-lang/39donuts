@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inzare — восхитительные напитки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E8141B;--cream:#F6F0E4;--ink:#17110F;--blue:#1638C9;--cyan:#38BDF0;--green:#0E4D2C;--lime:#9BD43B;--yellow:#FFD23F;--lav:#E3D8FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.logo{display:block;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;background:currentColor;aspect-ratio:1263/311}
+h1,h2,h3,.disp{font-family:Unbounded,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.loader .logo{width:min(46vw,420px)}
+.loader b{font:700 14px Unbounded;letter-spacing:.2em}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;pointer-events:none}
+nav>*{pointer-events:auto}
+nav .logo{width:118px;color:var(--red);transition:color .4s}
+nav.inv .logo{color:#fff}
+.nav-r{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);font:700 13px Unbounded;text-transform:uppercase;letter-spacing:.06em;padding:15px 24px;border-radius:12px;border:0;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff}
+.menu{position:fixed;inset:0;z-index:49;background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:0 6vw;clip-path:circle(0% at 92% 6%);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu.open{clip-path:circle(150% at 92% 6%)}
+.menu a{font:900 clamp(40px,8vw,110px)/1 Unbounded;text-transform:uppercase;display:block;padding:.06em 0;transition:color .2s,transform .3s}
+.menu a:hover{color:var(--red);transform:translateX(16px)}
+.menu small{margin-top:40px;font-size:15px;opacity:.6}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--cream)}
+.hero-bg{position:absolute;inset:0;background:var(--red);opacity:0}
+.hero-word{position:absolute;left:50%;top:50%;translate:-50% -50%;font:900 12vw/1 Unbounded;color:transparent;-webkit-text-stroke:2px rgba(23,17,15,.12);white-space:nowrap;pointer-events:none}
+.bottle-wrap{--h:min(72vh,680px);position:absolute;height:var(--h);width:calc(var(--h)*.2864);left:calc(50% - var(--h)*.1432);top:calc(50% - var(--h)/2)}
+.bottle-wrap img{height:100%;width:100%;transform-origin:50% 85%;filter:drop-shadow(0 40px 40px rgba(0,0,0,.25))}
+.bub{position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);border-radius:50%;background:var(--cyan);opacity:0}
+.hero-final{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:19vh;text-align:center;color:#fff;pointer-events:none}
+.hero-final h1{font-size:min(6.6vw,120px)}
+.hero-final h1 span{display:block;overflow:hidden}
+.hero-final h1 i{display:block;font-style:normal}
+.hero-final p{margin-top:24px;font-weight:600;font-size:clamp(15px,1.3vw,19px);max-width:440px;opacity:.9}
+.shake{position:absolute;left:4vw;bottom:5vh;width:min(330px,60vw)}
+.shake-top{display:flex;justify-content:space-between;font:900 20px Unbounded;text-transform:uppercase;margin-bottom:12px}
+.bar{height:8px;border-radius:9px;background:rgba(23,17,15,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--ink);border-radius:9px;transform-origin:0 50%;transform:scaleX(.02)}
+.hint{position:absolute;right:4vw;bottom:5vh;font:700 12px Unbounded;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
+.hint i{width:28px;height:44px;border:2px solid var(--ink);border-radius:20px;position:relative}
+.hint i:after{content:'';position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--ink);border-radius:2px;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+/* marquee */
+.marq{background:var(--ink);color:var(--cream);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marq div{display:inline-flex;animation:mq 26s linear infinite}
+.marq span{font:900 clamp(22px,3vw,40px) Unbounded;text-transform:uppercase;padding:0 .5em}
+.marq span:nth-child(even){color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* intro */
+.intro{padding:16vh 6vw 12vh;display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:end}
+.intro h2{font-size:clamp(38px,5.6vw,96px)}
+.intro h2 em{font-style:normal;color:var(--red)}
+.intro p{font-size:clamp(16px,1.35vw,20px);line-height:1.55;font-weight:600;max-width:460px}
+.intro .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tag{border:2px solid var(--ink);border-radius:40px;padding:8px 16px;font:700 12px Unbounded;text-transform:uppercase}
+
+/* lines — horizontal */
+.lines{overflow:hidden}
+.track{display:flex;width:max-content}
+.panel{position:relative;width:100vw;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 6vw;gap:4vw;background:var(--bg);color:var(--fg)}
+.panel .big{position:absolute;left:50%;top:50%;translate:-50% -50%;font:900 23vw/1 Unbounded;text-transform:uppercase;white-space:nowrap;opacity:.14;pointer-events:none}
+.panel .num{font:700 13px Unbounded;letter-spacing:.16em;margin-bottom:22px;opacity:.75}
+.panel h3{font-size:clamp(34px,4.4vw,74px)}
+.panel .sub{margin-top:18px;font-size:clamp(15px,1.25vw,19px);line-height:1.5;font-weight:600;max-width:380px}
+.panel .pimg{height:min(74vh,660px);position:relative;z-index:1}
+.panel .pimg img{height:100%;width:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.3))}
+.panel .facts{justify-self:end;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.panel .facts span{border:2px solid currentColor;border-radius:40px;padding:10px 18px;font:700 12px Unbounded;text-transform:uppercase}
+
+/* catalog */
+.catalog{background:#3A2A1E;color:var(--cream);padding:14vh 4vw 12vh}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:6vh}
+.cat-head h2{font-size:clamp(40px,6vw,104px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:transparent;color:var(--cream);border:2px solid rgba(246,240,228,.35);border-radius:40px;padding:11px 18px;font:700 12px Unbounded;text-transform:uppercase;cursor:pointer;transition:.25s}
+.filters button.on,.filters button:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--cream);color:var(--ink);border-radius:6px;padding:10px 10px 0;position:relative;overflow:hidden}
+.card .ph{background:var(--tint);border-radius:4px;height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card .ph img{height:84%;width:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}
+.card:hover .ph img{transform:translateY(-10px) rotate(-6deg) scale(1.04)}
+.card .row{display:flex;justify-content:space-between;align-items:center;padding:20px 8px}
+.card .row b{font-size:18px;font-weight:800}
+.card .row small{display:block;font-size:12px;opacity:.6;font-weight:600;margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+.plus{width:46px;height:46px;border-radius:50%;border:0;background:transparent;cursor:pointer;position:relative;flex:none}
+.plus:before,.plus:after{content:'';position:absolute;left:50%;top:50%;width:22px;height:2.5px;margin:-1px 0 0 -11px;background:var(--ink);transition:transform .35s}
+.plus:after{transform:rotate(90deg)}
+.card.open .plus:after{transform:rotate(0)}
+.card .more{position:absolute;inset:0;background:var(--ink);color:var(--cream);padding:30px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;transform:translateY(102%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.card.open .more{transform:none}
+.more h4{font:900 26px/1 Unbounded;text-transform:uppercase}
+.more p{font-size:16px;line-height:1.5;opacity:.85}
+.more ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.more li{border:1.5px solid rgba(246,240,228,.4);border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700}
+.card.hide{display:none}
+
+/* source */
+.source{position:relative;background:#0F1E4A;color:#fff;overflow:hidden;padding:18vh 6vw 34vw;min-height:120vh}
+.source>h2,.source>p{position:relative;z-index:3}
+.source .yr{font:900 clamp(90px,17vw,300px)/.8 Unbounded;color:var(--cyan);letter-spacing:-.05em}
+.source h2{font-size:clamp(34px,4.6vw,80px);margin-top:4vh;max-width:900px}
+.source p{max-width:520px;margin-top:26px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;opacity:.85;font-weight:600}
+.mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+.src-bottle{position:absolute;z-index:2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.src-bottle.a{right:20vw;top:22vh;height:min(60vh,560px)}
+.src-bottle.b{right:6vw;top:40vh;height:min(52vh,480px)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--lav)}
+.stat{padding:9vh 4vw;border-right:2px solid rgba(23,17,15,.12)}
+.stat:last-child{border:0}
+.stat b{display:block;font:900 clamp(56px,7vw,120px)/1 Unbounded;color:var(--red)}
+.stat span{display:block;margin-top:14px;font-weight:700;font-size:16px;max-width:260px}
+
+/* contact / footer */
+.cta{background:var(--yellow);padding:16vh 6vw;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(30px,4.6vw,84px)}
+.cta p{margin:24px auto 36px;font-size:18px;font-weight:600;max-width:520px}
+.cta .fl{position:absolute;height:min(46vh,420px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.2))}
+footer{background:var(--red);color:#fff;padding:10vh 4vw 4vh}
+footer .logo{width:100%;color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:8vh;font-weight:600;font-size:15px;line-height:1.7}
+.fgrid h5{font:700 12px Unbounded;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;opacity:.7}
+.fgrid a:hover{text-decoration:underline}
+.copy{margin-top:8vh;display:flex;justify-content:space-between;font-size:13px;opacity:.75;gap:20px;flex-wrap:wrap}
+
+@media(max-width:900px){
+ nav{padding:16px 5vw}
+ nav .logo{width:92px}
+ .btn{padding:12px 16px;font-size:11px}
+ .hero-word{font-size:15vw}
+ .bottle-wrap{--h:56vh}
+ .shake-top{font-size:16px}
+ .hint{display:none}
+ .intro{grid-template-columns:1fr;padding:12vh 6vw 8vh;gap:30px}
+ .track{flex-direction:column;width:100%}
+ .panel{width:100%;height:auto;min-height:100svh;grid-template-columns:1fr;justify-items:center;text-align:center;padding:12vh 6vw 10vh;gap:30px}
+ .panel .sub{margin:14px auto 0}
+ .panel .pimg{height:52vh;order:-1}
+ .panel .facts{justify-self:center;flex-direction:row;flex-wrap:wrap;justify-content:center}
+ .panel .big{font-size:34vw;top:30%}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .card .ph{height:300px}
+ .hero-final{padding-top:24vh}
+ .hero-final h1{font-size:6.4vw}
+ .hero-final p{padding:0 8vw}
+ .card .row b{font-size:15px}
+ .more{padding:20px}
+ .more h4{font-size:19px}
+ .more p{font-size:14px}
+ .source{min-height:auto;padding:12vh 6vw 50vw}
+ .source h2{font-size:7.4vw}
+ .source .yr{font-size:24vw}
+ .src-bottle.a{right:auto;left:8vw;top:auto;bottom:6vw;height:46vw}
+ .src-bottle.b{right:8vw;top:auto;bottom:4vw;height:40vw}
+ .stats{grid-template-columns:1fr}
+ .stat{border-right:0;border-bottom:2px solid rgba(23,17,15,.12);padding:6vh 6vw}
+ .cta .fl{display:none}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}
+ .card .ph{height:380px}
+}
+</style>
+</head>
+<body>
+
+<div class="loader"><span class="logo"></span><b id="lc">000</b></div>
+
+<nav id="nav">
+ <a href="#top" class="logo" aria-label="Inzare"></a>
+ <div class="nav-r">
+  <a href="#catalog" class="btn red">Продукция</a>
+  <button class="btn" id="mb">Меню</button>
+ </div>
+</nav>
+<div class="menu" id="menu">
+ <a href="#about">О бренде</a>
+ <a href="#lines">Линейки</a>
+ <a href="#catalog">Продукция</a>
+ <a href="#source">Источник</a>
+ <a href="#contacts">Контакты</a>
+ <small>8 871 229 4642 · stom@chmw.ru</small>
+</div>
+
+<section class="hero" id="top">
+ <div class="hero-bg"></div>
+ <div class="hero-word">Встряхни</div>
+ <div class="bottle-wrap"><img src="img/cola.webp" alt="Inzare Cola"></div>
+ <div class="hero-final">
+  <h1><span><i>Восхитительные</i></span><span><i>напитки</i></span></h1>
+  <p>…и не только. На чистой горной воде Чечни с 2007 года.</p>
+ </div>
+ <div class="shake"><div class="shake-top"><span>Встряхиваем</span><b id="cnt">000</b></div><div class="bar"><i id="bar"></i></div></div>
+ <div class="hint"><i></i>Листай</div>
+</section>
+
+<div class="marq"><div>
+ <span>Горная вода</span><span>С 2007 года</span><span>Серноводский источник</span><span>Чечня</span><span>Red Dot 2021</span><span>Без консервантов</span>
+ <span>Горная вода</span><span>С 2007 года</span><span>Серноводский источник</span><span>Чечня</span><span>Red Dot 2021</span><span>Без консервантов</span>
+</div></div>
+
+<section class="intro" id="about">
+ <h2 class="rv">Природа Чечни <em>в каждой</em> бутылке</h2>
+ <div class="rv">
+  <p>Inzare — чеченский производитель напитков. В основе каждой бутылки — чистейшая вода Серноводского источника. Мы соединяем современные технологии и уважение к традициям: от классического дюшеса до энергетика с пюре манго.</p>
+  <div class="tags"><span class="tag">Лимонады</span><span class="tag">Вода</span><span class="tag">Соки</span><span class="tag">Холодный чай</span><span class="tag">Энергетики</span></div>
+ </div>
+</section>
+
+<section class="lines" id="lines"><div class="track">
+ <div class="panel" style="--bg:#E8141B;--fg:#fff">
+  <div class="big">Cola</div>
+  <div><div class="num">01 / 05 — Газированные</div><h3>Inzare<br>Cola</h3><p class="sub">Классическая кола на чистой горной воде. Тот самый вкус — только наш.</p></div>
+  <div class="pimg"><img src="img/cola.webp" alt="Inzare Cola"></div>
+  <div class="facts"><span>1,5 л</span><span>Горная вода</span></div>
+ </div>
+ <div class="panel" style="--bg:#F1E3C2;--fg:#2E1E12">
+  <div class="big">Дюшес</div>
+  <div><div class="num">02 / 05 — Лимонады</div><h3>ЧИАССР</h3><p class="sub">Лимонад по традиционной рецептуре. Дюшес, который помнят с детства, — на горной воде.</p></div>
+  <div class="pimg"><img src="img/chiassr.webp" alt="ЧИАССР Дюшес"></div>
+  <div class="facts"><span>Традиционная рецептура</span><span>Дюшес</span></div>
+ </div>
+ <div class="panel" style="--bg:#1638C9;--fg:#FFD23F">
+  <div class="big">Energy</div>
+  <div><div class="num">03 / 05 — Энергетики</div><h3>Serasa</h3><p class="sub">Juice + Energy. Манго и кокос с натуральным пюре манго — заряд без химозного привкуса.</p></div>
+  <div class="pimg"><img src="img/serasa.webp" alt="Serasa манго и кокос"></div>
+  <div class="facts"><span>0,33 л</span><span>Пюре манго</span></div>
+ </div>
+ <div class="panel" style="--bg:#16B985;--fg:#0B2A1E">
+  <div class="big">Mojito</div>
+  <div><div class="num">04 / 05 — Лимонады</div><h3>STOM<br>Мохито</h3><p class="sub">Классический мохито: лайм, мята и много пузырьков. Освежает с первого глотка.</p></div>
+  <div class="pimg"><img src="img/mojito.webp" alt="STOM Мохито"></div>
+  <div class="facts"><span>Банка</span><span>Лайм и мята</span></div>
+ </div>
+ <div class="panel" style="--bg:#CFE8FF;--fg:#0F1E4A">
+  <div class="big">Лёд</div>
+  <div><div class="num">05 / 05 — Вода</div><h3>Bashlam</h3><p class="sub">Ледниковая талая питьевая вода. Чистота горных вершин Кавказа.</p></div>
+  <div class="pimg"><img src="img/bashlam.webp" alt="Bashlam"></div>
+  <div class="facts"><span>Ледниковая</span><span>Талая вода</span></div>
+ </div>
+</div></section>
+
+<section class="catalog" id="catalog">
+ <div class="cat-head">
+  <h2 class="rv">Вся<br>продукция</h2>
+  <div class="filters" id="filters">
+   <button class="on" data-f="all">Все</button><button data-f="soda">Газировка</button><button data-f="water">Вода</button><button data-f="juice">Соки и чаи</button><button data-f="energy">Энергетики</button>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="source" id="source">
+ <div class="yr">1849</div>
+ <h2 class="rv">Серноводский источник</h2>
+ <p class="rv">Вода Серноводского источника известна с 1849 года. Она лежит в основе каждого напитка Inzare — от минеральной «Серноводской» до лимонадов и колы.</p>
+ <img class="src-bottle a" src="img/sernovod-glass.webp" alt="Серноводская минеральная">
+ <img class="src-bottle b" src="img/sernovod.webp" alt="Серноводская питьевая">
+ <svg class="mtn" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+  <path class="m1" fill="#1D3A86" d="M0 260 L180 120 L300 210 L470 60 L640 230 L780 140 L960 260 L1120 90 L1290 220 L1440 150 V420 H0Z"/>
+  <path fill="#fff" opacity=".9" d="M470 60 L420 105 L455 98 L478 120 L500 92 L525 100Z M1120 90 L1078 128 L1108 122 L1128 140 L1146 116 L1168 124Z"/>
+  <path class="m2" fill="#2756C9" d="M0 330 L140 230 L330 320 L520 200 L720 330 L900 240 L1080 340 L1260 250 L1440 320 V420 H0Z"/>
+  <path class="m3" fill="#38BDF0" d="M0 390 L240 330 L480 380 L720 320 L960 385 L1200 330 L1440 380 V420 H0Z"/>
+ </svg>
+</section>
+
+<section class="stats">
+ <div class="stat"><b>2007</b><span>год, когда Inzare вышел на рынок</span></div>
+ <div class="stat"><b class="ct" data-v="11">11</b><span>напитков в этой подборке — и это не всё</span></div>
+ <div class="stat"><b>Red&nbsp;Dot</b><span>международная награда за дизайн бренда, 2021</span></div>
+</section>
+
+<section class="cta" id="contacts">
+ <img class="fl" src="img/tea-peach.webp" alt="" style="left:6vw;top:14vh;rotate:-14deg">
+ <img class="fl" src="img/cherry.webp" alt="" style="right:6vw;bottom:10vh;rotate:12deg">
+ <h2 class="rv">Хотите Inzare<br>у себя на полке?</h2>
+ <p class="rv">Сотрудничество, оптовые поставки и вопросы — позвоните или напишите нам.</p>
+ <a class="btn" href="tel:88712294642">8 871 229 4642</a>
+</section>
+
+<footer>
+ <span class="logo"></span>
+ <div class="fgrid">
+  <div><h5>Телефон</h5><a href="tel:88712294642">8 871 229 4642</a></div>
+  <div><h5>Почта</h5><a href="mailto:stom@chmw.ru">stom@chmw.ru</a></div>
+  <div><h5>Производство</h5>ООО «Чеченские минеральные воды»<br>с. Серноводское, Чечня</div>
+  <div><h5>Разделы</h5><a href="#lines">Линейки</a><br><a href="#catalog">Продукция</a><br><a href="#source">Источник</a></div>
+ </div>
+ <div class="copy"><span>© Inzare. Восхитительные напитки и не только</span><span>Концепт сайта</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const P=[
+ {img:'cola',n:'Inzare Cola',c:'soda',k:'Газировка',t:'#F7C9C6',d:'Классическая кола на чистой горной воде.',f:['1,5 л','Горная вода']},
+ {img:'chiassr',n:'ЧИАССР Дюшес',c:'soda',k:'Лимонад',t:'#EFE2BE',d:'Лимонад на горной воде по традиционной рецептуре.',f:['Дюшес','Традиционный рецепт']},
+ {img:'lemon-lime',n:'STOM Лимон-лайм',c:'soda',k:'Лимонад',t:'#E3F0B8',d:'Лимонад на чистой горной воде. Сладко без консервантов.',f:['Без консервантов']},
+ {img:'mojito',n:'STOM Мохито',c:'soda',k:'Лимонад',t:'#BFEFD9',d:'Мохито классика: лайм и мята.',f:['Банка','Классика']},
+ {img:'dezira',n:'DEZIRA Груша',c:'soda',k:'Лимонад',t:'#E6DCC8',d:'Газированный безалкогольный напиток со вкусом груши в стекле.',f:['Стекло','Груша']},
+ {img:'tea-peach',n:'STOM Ice Tea Персик',c:'juice',k:'Холодный чай',t:'#F8D9BF',d:'Чёрный холодный чай со вкусом персика.',f:['Чёрный чай','Персик']},
+ {img:'cherry',n:'STOM Вишня',c:'juice',k:'Сок',t:'#F4C6C9',d:'Вишня, 100% качество. Без консервантов и красителей.',f:['Без красителей','Полезные вещества']},
+ {img:'serasa',n:'Serasa Манго-кокос',c:'energy',k:'Энергетик',t:'#C9D3FB',d:'Juice + Energy: энергетик с натуральным пюре манго.',f:['0,33 л','Пюре манго']},
+ {img:'bashlam',n:'Bashlam',c:'water',k:'Вода',t:'#D6EBFF',d:'Ледниковая талая питьевая вода.',f:['Ледниковая']},
+ {img:'sernovod',n:'Серноводская',c:'water',k:'Вода',t:'#DCE6F5',d:'Питьевая негазированная вода. 1849 est.',f:['Негазированная']},
+ {img:'sernovod-glass',n:'Серноводская минеральная',c:'water',k:'Минеральная вода',t:'#CFE6D6',d:'Минеральная природная лечебно-столовая газированная вода в стекле.',f:['0,5 л','Стекло']}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(p=>`<div class="card" data-c="${p.c}" style="--tint:${p.t}">
+ <div class="ph"><img src="img/${p.img}.webp" alt="${p.n}" loading="lazy"><div class="more"><h4>${p.n}</h4><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ <div class="row"><div><b>${p.n}</b><small>${p.k}</small></div><button class="plus" aria-label="Подробнее"></button></div></div>`).join('');
+grid.addEventListener('click',e=>{const b=e.target.closest('.plus');if(b)b.closest('.card').classList.toggle('open')});
+document.getElementById('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+ const f=b.dataset.f,cards=[...grid.children];
+ cards.forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f));
+ gsap.fromTo(cards.filter(c=>!c.classList.contains('hide')),{y:40,opacity:0},{y:0,opacity:1,stagger:.05,duration:.5,ease:'power3.out'});
+ ScrollTrigger.refresh();
+});
+
+const menu=document.getElementById('menu'),mb=document.getElementById('mb');
+mb.onclick=()=>{menu.classList.toggle('open');mb.textContent=menu.classList.contains('open')?'Закрыть':'Меню'};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');mb.textContent='Меню'});
+
+gsap.registerPlugin(ScrollTrigger);
+const mm=gsap.matchMedia();
+
+/* loader */
+const lc=document.getElementById('lc'),lo={v:0};
+gsap.to(lo,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>lc.textContent=String(Math.round(lo.v)).padStart(3,'0'),
+ onComplete:()=>gsap.to('.loader',{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:()=>document.querySelector('.loader').remove()})});
+gsap.from('.bottle-wrap',{y:120,opacity:0,duration:1.2,delay:1.7,ease:'power3.out'});
+gsap.from('.shake,.hint',{y:30,opacity:0,duration:.8,delay:2,stagger:.1});
+
+/* hero: shake */
+const hero=document.querySelector('.hero'),bw=document.querySelector('.bottle-wrap'),bimg=bw.querySelector('img');
+const cnt=document.getElementById('cnt'),bar=document.getElementById('bar'),nav=document.getElementById('nav');
+const N=window.innerWidth<700?26:44,bubs=[];
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='bub';const z=6+Math.random()*18;d.style.setProperty('--z',z+'px');hero.insertBefore(d,document.querySelector('.hero-final'));bubs.push(d)}
+gsap.set(bubs,{x:()=>gsap.utils.random(-60,60),y:()=>gsap.utils.random(-140,40)});
+const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=230%',pin:true,scrub:.6,
+ onUpdate:s=>{const p=Math.min(1,s.progress/.7);cnt.textContent=String(Math.round(p*100)).padStart(3,'0');bar.style.transform=`scaleX(${Math.max(.02,p)})`;shakeAmt=s.progress<.7?1:0;nav.classList.toggle('inv',s.progress>.72)}}});
+tl.to(bubs,{opacity:1,y:'-=120',stagger:{each:.01,from:'random'},duration:.7,ease:'none'},0)
+ .to('.hero-word',{scale:1.15,duration:.7,ease:'none'},0)
+ .to('.hero-bg',{opacity:1,duration:.1},.7)
+ .to('.hero-word',{opacity:0,duration:.1},.7)
+ .to('.shake,.hint',{opacity:0,duration:.08},.7)
+ .to(bubs,{x:()=>gsap.utils.random(-1,1)*innerWidth*.6,y:()=>gsap.utils.random(-1,1)*innerHeight*.6,scale:()=>gsap.utils.random(1.5,3),opacity:0,duration:.25,ease:'power2.out'},.7)
+ .to(bw,{scale:.55,yPercent:30,duration:.2},.72)
+ .fromTo('.hero-final h1 i',{yPercent:110},{yPercent:0,stagger:.04,duration:.16},.74)
+ .from('.hero-final p',{opacity:0,y:20,duration:.1},.84)
+ .to('.hero-final',{y:-30,duration:.06},.94);
+let shakeAmt=1,t=0;
+const rot=gsap.quickTo(bimg,'rotation',{duration:.15}),sx=gsap.quickTo(bimg,'x',{duration:.15});
+gsap.ticker.add((time,dt)=>{t+=dt/1000;const v=Math.min(1,Math.abs(tl.scrollTrigger.getVelocity())/1800)*shakeAmt;
+ rot(Math.sin(t*38)*18*v);sx(Math.sin(t*29)*22*v)});
+
+/* reveals */
+gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+
+/* horizontal lines */
+mm.add('(min-width:901px)',()=>{
+ const tr=document.querySelector('.track');
+ const h=gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.lines',pin:true,scrub:.8,end:()=>'+='+(tr.scrollWidth-innerWidth),invalidateOnRefresh:true}});
+ gsap.utils.toArray('.panel').forEach(p=>{
+  gsap.fromTo(p.querySelector('.pimg'),{rotation:-14,y:60},{rotation:10,y:-40,ease:'none',scrollTrigger:{trigger:p,containerAnimation:h,start:'left right',end:'right left',scrub:true}});
+  gsap.fromTo(p.querySelector('.big'),{xPercent:-30},{xPercent:-70,ease:'none',scrollTrigger:{trigger:p,containerAnimation:h,start:'left right',end:'right left',scrub:true}});
+ });
+});
+mm.add('(max-width:900px)',()=>{
+ gsap.utils.toArray('.panel .pimg').forEach(p=>gsap.from(p,{y:80,rotation:-10,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 85%'}}));
+});
+gsap.utils.toArray('.panel .pimg img').forEach((im,i)=>gsap.to(im,{y:-16,duration:2+i*.2,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+
+/* catalog cards */
+ScrollTrigger.batch('.card',{start:'top 90%',onEnter:b=>gsap.from(b,{y:70,opacity:0,stagger:.08,duration:.8,ease:'power3.out'}),once:true});
+
+/* source */
+gsap.from('.source .yr',{xPercent:-20,opacity:0,ease:'none',scrollTrigger:{trigger:'.source',start:'top 90%',end:'top 20%',scrub:true}});
+gsap.to('.m1',{y:-40,ease:'none',scrollTrigger:{trigger:'.source',scrub:true}});
+gsap.to('.m2',{y:-20,ease:'none',scrollTrigger:{trigger:'.source',scrub:true}});
+gsap.fromTo('.src-bottle.a',{y:120,rotation:-8},{y:-80,rotation:6,ease:'none',scrollTrigger:{trigger:'.source',scrub:true}});
+gsap.fromTo('.src-bottle.b',{y:200,rotation:8},{y:-40,rotation:-4,ease:'none',scrollTrigger:{trigger:'.source',scrub:true}});
+
+/* counters */
+gsap.utils.toArray('.ct').forEach(el=>{const v=+el.dataset.v,o={v:v>100?1900:0};
+ gsap.to(o,{v,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'},onUpdate:()=>el.textContent=Math.round(o.v)})});
+
+/* cta floaters */
+gsap.utils.toArray('.cta .fl').forEach((f,i)=>gsap.fromTo(f,{y:i?100:-60},{y:i?-60:80,ease:'none',scrollTrigger:{trigger:'.cta',scrub:true}}));
+
+/* footer logo */
+gsap.from('footer .logo',{yPercent:40,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 80%'}});
+</script>
+</body>
+</html>
