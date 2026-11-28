@@ -348,30 +348,31 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const desktop = matchMedia('(min-width: 901px)').matches;
 
 // HERO intro
-const tl = gsap.timeline({defaults:{ease:'expo.out'}});
-tl.from('.hero h1 .line>span',{yPercent:110,duration:1.3,stagger:.12})
-  .from('.hero-donut',{yPercent:80,rotate:-120,duration:1.6},'-=1')
-  .from('.floaty',{scale:0,opacity:0,duration:1.2,stagger:.07,ease:'back.out(1.7)'},'-=1.1')
-  .from('.marquee',{yPercent:100,opacity:0,duration:.9},'-=.9')
-  .from('.nav',{y:-80,opacity:0,duration:1},'-=1');
+if(!reduce){
+  const tl = gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from('.hero h1 .line>span',{yPercent:110,duration:1.3,stagger:.12})
+    .from('.hero-donut',{y:120,scale:.75,duration:1.6},'-=1')
+    .from('.floaty',{scale:0,opacity:0,duration:1.2,stagger:.07,ease:'back.out(1.7)'},'-=1.1')
+    .from('.marquee',{yPercent:100,opacity:0,duration:.9},'-=.9')
+    .from('.nav',{y:-80,opacity:0,duration:1},'-=1');
 
-// idle float
-document.querySelectorAll('.floaty').forEach((el,i)=>{
-  if(reduce) return;
-  gsap.to(el,{y:'+=random(-24,24)',x:'+=random(-14,14)',rotate:'random(-30,30)',duration:'random(2.6,4)',repeat:-1,yoyo:true,ease:'sine.inOut',delay:i*.2});
-});
-// scroll parallax in hero
-gsap.utils.toArray('.floaty').forEach(el=>{
-  gsap.to(el,{yPercent:-180*+el.dataset.d,rotate:'+=90',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-});
-gsap.to('.hero-donut',{rotate:180,yPercent:-30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-gsap.to('.hero h1',{yPercent:30,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  // idle float
+  document.querySelectorAll('.floaty').forEach((el,i)=>{
+    gsap.to(el,{y:'+=random(-24,24)',x:'+=random(-14,14)',duration:'random(2.6,4)',repeat:-1,yoyo:true,ease:'sine.inOut',delay:i*.2});
+  });
+  // scroll parallax in hero
+  gsap.utils.toArray('.floaty').forEach(el=>{
+    gsap.to(el,{yPercent:-125*+el.dataset.d,rotate:55*+el.dataset.d,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.3}});
+  });
+  gsap.to('.hero-donut',{rotate:100,yPercent:-24,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.3}});
+  gsap.to('.hero h1',{yPercent:30,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+}
 // mouse parallax
 if(desktop && !reduce){
   addEventListener('mousemove',e=>{
-    const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+    const x=e.clientX/innerWidth-.5;
     document.querySelectorAll('.floaty').forEach(el=>{
-      gsap.to(el,{xPercent:x*40*el.dataset.d,yPercent:y*40*el.dataset.d,duration:1.2,ease:'power3.out',overwrite:'auto'});
+      gsap.to(el,{xPercent:x*40*el.dataset.d,duration:1.2,ease:'power3.out',overwrite:'auto'});
     });
   });
 }
@@ -384,30 +385,79 @@ const items=[
   {w:'Синий',img:'img/blue.webp?v=2',p:'140₽',bg:'#2FA6E0',fl:'#FF7E16',d:'Тот самый пончик из мультиков. Да, он существует. Да, он настоящий.'},
   {w:'Нутелла',img:'img/nutella.webp?v=2',p:'190₽',bg:'#4A2A1C',fl:'#FF7E16',d:'Nutella внутри и Nutella сверху. Больше нечего добавить.'}
 ];
-const show=document.querySelector('.show'), word=show.querySelector('.word div'),
-      donut=show.querySelector('.donut'), price=show.querySelector('.price'),
-      desc=show.querySelector('.desc'), count=show.querySelector('.count'),
-      petals=show.querySelector('.flower g');
-let cur=0;
-const fit=w=>Math.min(31,94/(w.length*.56)).toFixed(1)+'vw';
-word.style.fontSize=fit(items[0].w);
-function setItem(i){
-  if(i===cur) return; const dir=i>cur?1:-1; cur=i; const it=items[i];
-  const fs=fit(it.w);
-  gsap.to(show,{backgroundColor:it.bg,duration:.7,ease:'power2.out'});
-  gsap.to('.show .caption, .show .count',{color:it.c||'#FFF1DC',duration:.5});
-  gsap.timeline()
-    .to([word,desc],{yPercent:-60*dir,opacity:0,duration:.3,ease:'power2.in'},0)
-    .to(donut,{xPercent:-60*dir,rotate:'-=140',scale:.6,opacity:0,duration:.35,ease:'power2.in'},0)
-    .to('.show .flower',{scale:0,duration:.25,ease:'power2.in'},0)
-    .add(()=>{word.textContent=it.w;word.style.fontSize=fs;desc.textContent=it.d;donut.src=it.img;price.textContent=it.p;petals.setAttribute('fill',it.fl);count.textContent=String(i+1).padStart(2,'0')+' / 05';})
-    .fromTo([word,desc],{yPercent:60*dir,opacity:0},{yPercent:0,opacity:1,duration:.6,ease:'expo.out'})
-    .fromTo(donut,{xPercent:60*dir,rotate:'+=280',scale:.6,opacity:0},{xPercent:0,rotate:'-=140',scale:1,opacity:1,duration:.8,ease:'expo.out'},'<')
-    .to('.show .flower',{scale:1,duration:.6,ease:'back.out(2.5)'},'<.15');
+const show=document.querySelector('.show'),
+      word=show.querySelector('.word div'),
+      donut=show.querySelector('.donut'),
+      flower=show.querySelector('.flower'),
+      price=show.querySelector('.price'),
+      caption=show.querySelector('.caption'),
+      desc=show.querySelector('.desc'),
+      count=show.querySelector('.count'),
+      petals=flower.querySelector('g');
+const easeRoll=gsap.parseEase('sine.inOut');
+let currentItem=-1;
+
+function showFlavor(index){
+  if(index===currentItem) return;
+  currentItem=index;
+  const item=items[index];
+  word.textContent=item.w;
+  word.style.fontSize=Math.min(31,94/(item.w.length*.56))+'vw';
+  desc.textContent=item.d;
+  donut.src=item.img;
+  donut.alt='Пончик «'+item.w+'»';
+  price.textContent=item.p;
+  petals.setAttribute('fill',item.fl);
+  caption.style.color=count.style.color=item.c||'#FFF1DC';
+  count.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
 }
-ScrollTrigger.create({trigger:show,start:'top top',end:'+='+(items.length*80)+'%',pin:true,
-  onUpdate:s=>setItem(Math.min(items.length-1,Math.floor(s.progress*items.length)))});
-gsap.to(donut,{rotate:'+=360',duration:24,repeat:-1,ease:'none'});
+
+function renderShowcase(position){
+  const index=Math.round(position);
+  showFlavor(index);
+  if(reduce){
+    show.style.backgroundColor=items[index].bg;
+    return;
+  }
+
+  // Roll out and back in around the midpoint between flavors.
+  const phase=position-index;
+  const travel=gsap.utils.clamp(0,1,(Math.abs(phase)-.16)/.34);
+  const eased=easeRoll(travel);
+  const direction=Math.sign(phase);
+  const from=Math.floor(position);
+  const to=Math.ceil(position);
+  const mix=gsap.utils.clamp(0,1,(position-from-.16)/.68);
+  show.style.backgroundColor=gsap.utils.interpolate(items[from].bg,items[to].bg,mix);
+  gsap.set(donut,{
+    xPercent:-48*direction*eased,
+    yPercent:-9*eased,
+    rotation:-65*direction*eased,
+    scale:1-.23*eased,
+    opacity:1-eased,
+  });
+  gsap.set([word,caption,count],{opacity:1-eased});
+  gsap.set(flower,{opacity:1-eased,scale:1-.2*eased});
+}
+
+const gallery={position:0};
+renderShowcase(0);
+const showcaseScroll={
+  trigger:show,start:'top top',end:'+='+((items.length-1)*66)+'%',pin:true,
+};
+if(reduce){
+  ScrollTrigger.create({
+    ...showcaseScroll,
+    onUpdate:trigger=>renderShowcase(trigger.progress*(items.length-1)),
+  });
+}else{
+  gsap.to(gallery,{
+    position:items.length-1,
+    ease:'none',
+    scrollTrigger:{...showcaseScroll,scrub:.25},
+    onUpdate:()=>renderShowcase(gallery.position),
+  });
+}
 
 // reveals
 gsap.utils.toArray('.reveal').forEach(el=>{
@@ -423,6 +473,7 @@ gsap.from('.story h2, .story .tag, .story .l p',{x:-60,opacity:0,stagger:.12,dur
 gsap.from('.story .ph2',{scale:.5,rotate:-30,opacity:0,duration:1.2,ease:'back.out(1.6)',scrollTrigger:{trigger:'.story',start:'top 50%'}});
 gsap.from('.step',{y:60,opacity:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.steps',start:'top 85%'}});
 gsap.utils.toArray('.spin').forEach((el,i)=>{
+  if(reduce) return;
   gsap.to(el,{rotate:i?-360:360,yPercent:i?-60:60,ease:'none',scrollTrigger:{trigger:'.order',start:'top bottom',end:'bottom top',scrub:true}});
 });
 gsap.from('footer .mega',{yPercent:60,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 85%'}});
