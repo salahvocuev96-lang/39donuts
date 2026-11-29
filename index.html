@@ -65,7 +65,6 @@ a{color:inherit;text-decoration:none}
 .show .caption{position:absolute;left:0;right:0;bottom:8vh;text-align:center;padding:0 var(--pad);color:var(--cream)}
 .show .caption p{font-family:Oswald;font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(15px,1.4vw,20px);max-width:760px;margin:0 auto}
 .show .count{position:absolute;top:120px;left:var(--pad);font-family:Oswald;font-weight:500;color:var(--cream);letter-spacing:.1em;font-size:15px}
-.show .motion-link{position:absolute;z-index:4;top:148px;left:var(--pad);background:var(--cream);color:var(--ink);padding:7px 10px;border-radius:4px;font:500 14px Oswald,sans-serif}
 .flower{position:absolute;width:clamp(110px,11vw,160px);aspect-ratio:1;display:grid;place-items:center}
 .flower svg{position:absolute;inset:0;width:100%;height:100%}
 .flower b{position:relative;font-family:Unbounded;font-weight:900;color:#fff;font-size:clamp(20px,2vw,30px);letter-spacing:-.03em}
@@ -251,7 +250,6 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
 
 <section class="show" id="show">
   <div class="count display">01 / 05</div>
-  <a class="motion-link" hidden>Включить анимацию</a>
   <div class="word"><div class="display">Лотус</div></div>
   <div class="donut-motion"><img class="donut" src="img/lotus.webp?v=2" alt="Пончик Лотус"></div>
   <div class="flower"><svg viewBox="0 0 100 100"><g fill="var(--orange)"><circle cx="50" cy="24" r="22"/><circle cx="74.7" cy="42" r="22"/><circle cx="65.3" cy="71" r="22"/><circle cx="34.7" cy="71" r="22"/><circle cx="25.3" cy="42" r="22"/><circle cx="50" cy="50" r="26"/></g></svg><b class="price">350₽</b></div>
@@ -406,8 +404,7 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
-const motionRequested = new URLSearchParams(location.search).get('motion')==='on';
-const reduce = !motionRequested && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false;
 const desktop = matchMedia('(min-width: 901px)').matches;
 
 // HERO intro
@@ -497,14 +494,7 @@ function transitionToFlavor(){
 }
 
 showFlavor(0);
-if(reduce){
-  const motionLink=show.querySelector('.motion-link');
-  const motionUrl=new URL(location.href);
-  motionUrl.searchParams.set('motion','on');
-  motionUrl.hash=show.id;
-  motionLink.href=motionUrl.href;
-  motionLink.hidden=false;
-}
+
 
 function updateShowcase(trigger){
   const index=Math.min(items.length-1,Math.floor(trigger.progress*items.length));
