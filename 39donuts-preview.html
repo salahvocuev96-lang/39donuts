@@ -215,6 +215,7 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
   .cursor-donut{display:none}
 }
 @media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+.flavor-controls{position:absolute;z-index:10;bottom:24px;left:16px;right:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.flavor-controls button{font:600 14px Manrope,sans-serif;border:1px solid currentColor;color:inherit;background:transparent;padding:10px 16px;border-radius:24px;cursor:pointer}.flavor-controls button[aria-pressed="true"]{background:#FFF1DC;color:#2B1A12}.flavor-controls button:focus-visible{outline:3px solid #FF7E16;outline-offset:3px}.show{min-height:760px}.show .count{bottom:90px}@media(max-width:600px){.show{min-height:700px}.flavor-controls{bottom:16px;gap:6px}.flavor-controls button{padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -444,12 +445,6 @@ if(!reduce){
   document.querySelectorAll('.floaty').forEach((el,i)=>{
     gsap.to(el,{y:'+=random(-24,24)',x:'+=random(-14,14)','--idle-turn':gsap.utils.random(-30,30)+'deg',duration:'random(2.6,4)',repeat:-1,yoyo:true,ease:'sine.inOut',delay:i*.2});
   });
-  // scroll parallax in hero
-  gsap.utils.toArray('.floaty').forEach(el=>{
-    gsap.to(el,{yPercent:-35*+el.dataset.d,rotate:'+=12',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-  });
-  gsap.to('.hero-donut-frame',{rotate:12,yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.3}});
-  gsap.to('.hero h1',{yPercent:30,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 }
 // mouse parallax
 if(desktop && !reduce){
@@ -509,15 +504,15 @@ function transitionToFlavor(){
   donutMotion.before(outgoing);
   showFlavor(requestedItem);
   const item=items[currentItem];
-  gsap.set(donutMotion,{xPercent:24*direction,yPercent:12,rotation:14*direction,scale:.82,opacity:0});
+  gsap.set(donutMotion,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:0});
   flavorTransition=gsap.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{
     outgoing.remove();
     isLeaving=false;
     transitionToFlavor();
   }});
   flavorTransition
-    .to(outgoing,{xPercent:-28*direction,yPercent:-8,rotation:-18*direction,scale:1.12,opacity:0,duration:.85},0)
-    .to(donutMotion,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:1.05},.08)
+    .to(outgoing,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:0,duration:.4},0)
+    .to(donutMotion,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:.4},.08)
     .fromTo(word,{opacity:0,yPercent:12},{opacity:1,yPercent:0,duration:.75},.12)
     .fromTo(desc,{opacity:0,y:12},{opacity:1,y:0,duration:.65},.3)
     .fromTo(flower,{scale:.85,rotation:-12*direction},{scale:1,rotation:0,duration:.9},.1)
@@ -550,12 +545,21 @@ function updateShowcase(trigger){
   }
 }
 
-ScrollTrigger.create({
-  trigger:show,start:'top top',end:'+='+(items.length*44)+'%',pin:true,
-  onUpdate:updateShowcase,
-  onRefresh:updateShowcase,
-});
-
+const controls=document.createElement('div');
+controls.className='flavor-controls';
+controls.setAttribute('aria-label','Выберите вкус');
+items.forEach((item,index)=>{
+ const button=document.createElement('button');
+ button.type='button';button.textContent=item.w;
+ button.setAttribute('aria-pressed',String(index===0));
+ button.addEventListener('click',()=>{
+  if(index===currentItem||isLeaving)return;
+  requestedItem=index;
+  if(reduce){showFlavor(index);show.style.backgroundColor=items[index].bg;}
+  else transitionToFlavor();
+  controls.querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+ });controls.append(button);
+});show.append(controls);
 
 // reveals
 gsap.utils.toArray('.reveal').forEach(el=>{
@@ -564,16 +568,11 @@ gsap.utils.toArray('.reveal').forEach(el=>{
 gsap.utils.toArray('.row').forEach((el,i)=>{
   gsap.from(el,{y:40,opacity:0,duration:.9,ease:'expo.out',delay:(i%7)*.05,scrollTrigger:{trigger:el,start:'top 92%'}});
 });
-gsap.utils.toArray('[data-par]').forEach(el=>{
-  gsap.fromTo(el,{yPercent:12},{yPercent:-12,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
-});
+
 gsap.from('.story h2, .story .tag, .story .l p',{x:-60,opacity:0,stagger:.12,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.story',start:'top 70%'}});
 gsap.from('.story .ph2',{scale:.5,rotate:-30,opacity:0,duration:1.2,ease:'back.out(1.6)',scrollTrigger:{trigger:'.story',start:'top 50%'}});
 gsap.from('.step',{y:60,opacity:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.steps',start:'top 85%'}});
-gsap.utils.toArray('.spin').forEach((el,i)=>{
-  if(reduce) return;
-  gsap.to(el,{rotate:i?-360:360,yPercent:i?-60:60,ease:'none',scrollTrigger:{trigger:'.order',start:'top bottom',end:'bottom top',scrub:true}});
-});
+
 gsap.from('footer .mega',{yPercent:60,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 85%'}});
 
 // menu hover donut follows cursor
