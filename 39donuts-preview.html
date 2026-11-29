@@ -446,7 +446,7 @@ if(!reduce){
   });
   // scroll parallax in hero
   gsap.utils.toArray('.floaty').forEach(el=>{
-    gsap.to(el,{yPercent:-35*+el.dataset.d,rotate:'+=12',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.3}});
+    gsap.to(el,{yPercent:-35*+el.dataset.d,rotate:'+=12',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   });
   gsap.to('.hero-donut-frame',{rotate:12,yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.3}});
   gsap.to('.hero h1',{yPercent:30,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
@@ -497,30 +497,32 @@ function showFlavor(index){
   count.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
 }
 
+// Overlapping product portraits: the next flavor arrives before the old one leaves.
+items.forEach(item=>{const image=new Image();image.src=item.img;});
 function transitionToFlavor(){
   if(isLeaving || requestedItem===currentItem) return;
-  const direction=requestedItem>currentItem?1:-1;
-  const exitDuration=.24;
-  flavorTransition?.kill();
   isLeaving=true;
-
-  flavorTransition=gsap.timeline({onComplete:()=>{isLeaving=false;transitionToFlavor();}});
+  const direction=requestedItem>currentItem?1:-1;
+  const outgoing=donutMotion.cloneNode(true);
+  outgoing.setAttribute('aria-hidden','true');
+  outgoing.style.pointerEvents='none';
+  donutMotion.before(outgoing);
+  showFlavor(requestedItem);
+  const item=items[currentItem];
+  gsap.set(donutMotion,{xPercent:24*direction,yPercent:12,rotation:14*direction,scale:.82,opacity:0});
+  flavorTransition=gsap.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{
+    outgoing.remove();
+    isLeaving=false;
+    transitionToFlavor();
+  }});
   flavorTransition
-    .to(donutMotion,{xPercent:0,yPercent:3,rotation:0,scale:.97,opacity:0,duration:exitDuration,ease:'sine.inOut'},0)
-    .to([word,desc],{yPercent:-20*direction,opacity:0,duration:exitDuration,ease:'sine.in'},0)
-    .to(flower,{scale:.72,opacity:0,duration:exitDuration},0)
-    .add(()=>{
-      showFlavor(requestedItem);
-
-    },exitDuration)
-    .fromTo(donutMotion,{xPercent:0,yPercent:4,rotation:0,scale:1.025},
-      {xPercent:0,yPercent:0,rotation:0,scale:1,duration:.62,ease:'power3.out',immediateRender:false},exitDuration)
-    .to(donutMotion,{opacity:1,duration:.19,ease:'power3.out'},exitDuration)
-    .fromTo([word,desc],{yPercent:25*direction,opacity:0},
-      {yPercent:0,opacity:1,duration:.50,ease:'power2.out',immediateRender:false},exitDuration)
-    .to(flower,{scale:1,opacity:1,duration:.48,ease:'power2.out'},exitDuration)
-    .to(show,{backgroundColor:()=>items[currentItem].bg,duration:.60,ease:'sine.inOut'},exitDuration)
-    .to([caption,count],{color:()=>items[currentItem].c||'#FFF1DC',duration:.40},exitDuration);
+    .to(outgoing,{xPercent:-28*direction,yPercent:-8,rotation:-18*direction,scale:1.12,opacity:0,duration:.85},0)
+    .to(donutMotion,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:1.05},.08)
+    .fromTo(word,{opacity:0,yPercent:12},{opacity:1,yPercent:0,duration:.75},.12)
+    .fromTo(desc,{opacity:0,y:12},{opacity:1,y:0,duration:.65},.3)
+    .fromTo(flower,{scale:.85,rotation:-12*direction},{scale:1,rotation:0,duration:.9},.1)
+    .to(show,{backgroundColor:item.bg,duration:1},0)
+    .to([caption,count],{color:item.c||'#FFF1DC',duration:.65},0);
 }
 
 showFlavor(0);
@@ -535,10 +537,7 @@ if(reduce){
 
 function updateShowcase(trigger){
   const index=Math.min(items.length-1,Math.floor(trigger.progress*items.length));
-  if(!reduce){
-    moveWithScroll(17*Math.sin(trigger.progress*Math.PI*items.length));
-    returnToCenter.restart(true);
-  }
+
   requestedItem=index;
   if(reduce){
     if(index===currentItem) return;
