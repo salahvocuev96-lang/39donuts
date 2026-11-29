@@ -482,19 +482,19 @@ function transitionToFlavor(){
   donutMotion.before(outgoing);
   showFlavor(requestedItem);
   const item=items[currentItem];
-  gsap.set(donutMotion,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:0});
+  gsap.set(donutMotion,{xPercent:0,yPercent:0,y:28,rotation:-4*direction,scale:.92,opacity:0});
   flavorTransition=gsap.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{
     outgoing.remove();
     isLeaving=false;
     transitionToFlavor();
   }});
   flavorTransition
-    .to(outgoing,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:0,duration:.4},0)
-    .to(donutMotion,{xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:.4},.08)
-    .fromTo(word,{opacity:0,yPercent:12},{opacity:1,yPercent:0,duration:.75},.12)
-    .fromTo(desc,{opacity:0,y:12},{opacity:1,y:0,duration:.65},.3)
-    .fromTo(flower,{scale:.85,rotation:-12*direction},{scale:1,rotation:0,duration:.9},.1)
-    .to(show,{backgroundColor:item.bg,duration:1},0)
+    .to(outgoing,{y:-12,rotation:2*direction,scale:1.025,opacity:0,duration:.3,ease:'power2.inOut'},0)
+    .to(donutMotion,{xPercent:0,yPercent:0,y:0,rotation:0,scale:1,opacity:1,duration:.68,ease:'power3.out'},.08)
+    .fromTo(word,{opacity:0,y:10},{opacity:1,y:0,duration:.48,ease:'power2.out'},.12)
+    .fromTo(desc,{opacity:0,y:8},{opacity:1,y:0,duration:.42,ease:'power2.out'},.2)
+    .fromTo(flower,{scale:.94,rotation:-4*direction},{scale:1,rotation:0,duration:.6,ease:'power3.out'},.1)
+    .to(show,{backgroundColor:item.bg,duration:.65},0)
     .to([caption,count],{color:item.c||'#FFF1DC',duration:.65},0);
 }
 
