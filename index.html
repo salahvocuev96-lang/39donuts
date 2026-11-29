@@ -445,6 +445,8 @@ section[id],footer[id]{scroll-margin-top:96px}
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({limitCallbacks:true,ignoreMobileResize:true,autoRefreshEvents:'visibilitychange,DOMContentLoaded,load'});
+ScrollTrigger.defaults({fastScrollEnd:true});
 const reduce = false;
 const desktop = matchMedia('(min-width: 901px)').matches;
 
@@ -477,8 +479,8 @@ const items=[
   {w:'Лотус',img:'img/lotus.webp?v=2',p:'350₽',bg:'#7944CA',fl:'#FF7E16',d:'Карамельное печенье Biscoff, крем и хруст сверху. Наш самый «дорогой» пончик — и самый заказываемый.'},
   {w:'Клубника',img:'img/strawberry.webp?v=2',p:'190₽',bg:'#FF97C0',fl:'#7944CA',c:'#2B1A12',d:'Нежная клубничная глазурь, сублимированная малина и миндаль. Розовое — значит вкусное.'},
   {w:'Банан',img:'img/banana.webp?v=2',p:'160₽',bg:'#FFC23C',fl:'#7944CA',c:'#2B1A12',d:'Солнечная банановая глазурь и шоколадные полоски. Работает лучше любого будильника.'},
-  {w:'Oreo',img:'img/oreo.webp?v=2',p:'190₽',bg:'#302B35',fl:'#6845A0',d:'Сливочный крем и хрустящие кусочки печенья Oreo.'},
-  {w:'Нутелла',img:'img/nutella.webp?v=2',p:'190₽',bg:'#4A2A1C',fl:'#FF7E16',d:'Nutella внутри и Nutella сверху. Больше нечего добавить.'}
+  {w:'Oreo',img:'img/oreo.webp?v=2',p:'190₽',bg:'#6845A0',fl:'#FF97C0',d:'Сливочный крем и хрустящие кусочки печенья Oreo.'},
+  {w:'Нутелла',img:'img/nutella.webp?v=2',p:'190₽',bg:'#FF7E16',fl:'#7944CA',d:'Nutella внутри и Nutella сверху. Больше нечего добавить.'}
 ];
 const show=document.querySelector('.show'),
       word=show.querySelector('.word div'),
@@ -572,9 +574,11 @@ items.forEach((item,index)=>{
 gsap.utils.toArray('.reveal').forEach(el=>{
   gsap.from(el,{yPercent:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}});
 });
-gsap.utils.toArray('.row').forEach((el,i)=>{
-  gsap.from(el,{y:40,opacity:0,duration:.9,ease:'expo.out',delay:(i%7)*.05,scrollTrigger:{trigger:el,start:'top 92%'}});
-});
+if(desktop){
+  gsap.utils.toArray('.row').forEach((el,i)=>{
+    gsap.from(el,{y:40,opacity:0,duration:.9,ease:'expo.out',delay:(i%7)*.05,scrollTrigger:{trigger:el,start:'top 92%'}});
+  });
+}
 
 gsap.from('.story h2, .story .tag, .story .l p',{x:-60,opacity:0,stagger:.12,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.story',start:'top 70%'}});
 gsap.from('.story .ph2',{scale:.5,rotate:-30,opacity:0,duration:1.2,ease:'back.out(1.6)',scrollTrigger:{trigger:'.story',start:'top 50%'}});
