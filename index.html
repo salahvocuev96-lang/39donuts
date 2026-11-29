@@ -471,9 +471,21 @@ document.addEventListener('visibilitychange',syncHeroMotion);
 
 // HERO intro
 if(!reduce){
+  // Keep the entrance on the image and the gentle idle on its frame.
+  const heroFloat=gsap.to('.hero-donut-frame',{
+    y:desktop?-16:-9,rotation:desktop?3:2,duration:3.2,
+    repeat:-1,yoyo:true,ease:'sine.inOut',paused:true
+  });
+  idleTweens.push(heroFloat);
   const tl = gsap.timeline({defaults:{ease:'expo.out'}});
   tl.from('.hero h1 .line>span',{yPercent:110,duration:1.3,stagger:.12})
-    .from('.hero-donut',{yPercent:28,rotate:-95,duration:1.45},'-=1')
+    .fromTo('.hero-donut',
+      {xPercent:desktop?42:28,yPercent:60,rotation:-145,scale:.48,opacity:0},
+      {xPercent:0,yPercent:-7,rotation:7,scale:1.06,opacity:1,duration:1.35,ease:'power3.out'},.28)
+    .to('.hero-donut',{yPercent:0,rotation:0,scale:1,duration:.7,ease:'sine.inOut',onComplete:()=>{
+      heroFloat.play();
+      syncHeroMotion();
+    }},1.63)
     .from('.floaty',{scale:0,opacity:0,duration:1.2,stagger:.07,ease:'back.out(1.7)'},'-=1.1')
     .from('.marquee',{yPercent:100,opacity:0,duration:.9},'-=.9')
     .from('.nav',{y:-80,opacity:0,duration:1},'-=1');
