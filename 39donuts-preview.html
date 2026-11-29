@@ -481,7 +481,8 @@ const show=document.querySelector('.show'),
       petals=flower.querySelector('g');
 let currentItem=0;
 let flavorTransition;
-let outgoingDonut;
+let requestedItem=0;
+let isLeaving=false;
 
 function showFlavor(index){
   currentItem=index;
@@ -496,33 +497,30 @@ function showFlavor(index){
   count.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
 }
 
-function transitionToFlavor(index){
-  const direction=index>currentItem?1:-1;
+function transitionToFlavor(){
+  if(isLeaving || requestedItem===currentItem) return;
+  const direction=requestedItem>currentItem?1:-1;
+  const exitDuration=.18;
   flavorTransition?.kill();
-  outgoingDonut?.remove();
+  isLeaving=true;
 
-  // Keep the previous image visible while the selected flavor rolls in.
-  const previous=donutMotion.cloneNode(true);
-  previous.setAttribute('aria-hidden','true');
-  previous.style.pointerEvents='none';
-  donutMotion.before(previous);
-  outgoingDonut=previous;
-  showFlavor(index);
-  const item=items[index];
-
-  flavorTransition=gsap.timeline({onComplete:()=>{
-    previous.remove();
-    outgoingDonut=null;
-    flavorTransition=null;
-  }});
+  flavorTransition=gsap.timeline();
   flavorTransition
-    .to(previous,{xPercent:-60*direction,yPercent:-12,rotation:-100*direction,scale:.72,opacity:0,duration:.42,ease:'sine.in'},0)
-    .fromTo(donutMotion,{xPercent:55*direction,yPercent:-12,rotation:95*direction,scale:.75,opacity:.35},
-      {xPercent:0,yPercent:0,rotation:0,scale:1,opacity:1,duration:.68,ease:'power3.out'},0)
-    .fromTo([word,desc],{yPercent:25*direction,opacity:.4},{yPercent:0,opacity:1,duration:.56,ease:'power2.out'},0)
-    .fromTo(flower,{scale:.7,opacity:.55},{scale:1,opacity:1,duration:.55,ease:'back.out(1.4)'},.06)
-    .to(show,{backgroundColor:item.bg,duration:.68,ease:'sine.inOut'},0)
-    .to([caption,count],{color:item.c||'#FFF1DC',duration:.45},0);
+    .to(donutMotion,{xPercent:-72*direction,yPercent:-12,rotation:-100*direction,scale:.72,opacity:0,duration:exitDuration,ease:'sine.inOut'},0)
+    .to([word,desc],{yPercent:-20*direction,opacity:0,duration:exitDuration,ease:'sine.in'},0)
+    .to(flower,{scale:.72,opacity:0,duration:exitDuration},0)
+    .add(()=>{
+      showFlavor(requestedItem);
+      isLeaving=false;
+    },exitDuration)
+    .fromTo(donutMotion,{xPercent:60*direction,yPercent:-12,rotation:95*direction,scale:.75},
+      {xPercent:0,yPercent:0,rotation:0,scale:1,duration:.62,ease:'power3.out',immediateRender:false},exitDuration)
+    .to(donutMotion,{opacity:1,duration:.19,ease:'power3.out'},exitDuration)
+    .fromTo([word,desc],{yPercent:25*direction,opacity:0},
+      {yPercent:0,opacity:1,duration:.50,ease:'power2.out',immediateRender:false},exitDuration)
+    .to(flower,{scale:1,opacity:1,duration:.48,ease:'back.out(1.4)'},exitDuration)
+    .to(show,{backgroundColor:()=>items[currentItem].bg,duration:.60,ease:'sine.inOut'},exitDuration)
+    .to([caption,count],{color:()=>items[currentItem].c||'#FFF1DC',duration:.40},exitDuration);
 }
 
 showFlavor(0);
@@ -544,14 +542,15 @@ function updateShowcase(trigger){
     moveWithScroll(17*Math.sin(trigger.progress*Math.PI*items.length));
     returnToCenter.restart(true);
   }
-  if(index===currentItem) return;
+  requestedItem=index;
   if(reduce){
+    if(index===currentItem) return;
     showFlavor(index);
     const item=items[index];
     show.style.backgroundColor=item.bg;
     caption.style.color=count.style.color=item.c||'#FFF1DC';
   }else{
-    transitionToFlavor(index);
+    transitionToFlavor();
   }
 }
 
