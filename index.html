@@ -215,6 +215,47 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
 }
 @media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
 .flavor-controls{position:absolute;z-index:10;bottom:24px;left:16px;right:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.flavor-controls button{font:600 14px Manrope,sans-serif;border:1px solid currentColor;color:inherit;background:transparent;padding:10px 16px;border-radius:24px;cursor:pointer}.flavor-controls button[aria-pressed="true"]{background:#FFF1DC;color:#2B1A12}.flavor-controls button:focus-visible{outline:3px solid #FF7E16;outline-offset:3px}.show{min-height:760px}.show .count{bottom:90px}@media(max-width:600px){.show{min-height:700px}.flavor-controls{bottom:16px;gap:6px}.flavor-controls button{padding:9px 12px}}
+section[id],footer[id]{scroll-margin-top:96px}
+@media (max-width:600px){
+  .nav{left:12px;right:12px;top:10px;padding:8px 8px 8px 12px}
+  .logo{font-size:18px}
+  .nav-cta{gap:5px}
+  .nav-cta .btn{min-height:44px;padding:10px 12px;font-size:13px}
+  .nav-cta .ghost{display:inline-flex;align-items:center;padding-inline:13px}
+  .hero{min-height:560px;padding-top:88px}
+  .hero h1{font-size:min(14vw,16svh)}
+  .hero-donut-frame{width:min(76vw,42svh)}
+  .floaty{filter:drop-shadow(0 10px 14px rgba(80,30,0,.22))}
+  .show{height:100svh;min-height:640px;--s:min(72vw,40vh)}
+  .show .count{top:92px;bottom:auto;left:16px;font-size:14px}
+  .show .flower{width:96px;right:4vw;top:calc(50% - var(--s)/2 - 54px)}
+  .show .caption{bottom:96px;padding-inline:20px}
+  .show .caption p{font-size:15px;line-height:1.35}
+  .flavor-controls{bottom:14px;left:10px;right:10px;gap:5px}
+  .flavor-controls button{min-height:40px;padding:8px 11px;font-size:13px}
+  .story .r{min-height:620px}
+  .menu,.drinks,.season,.order{padding-top:88px;padding-bottom:88px}
+  .menu-head{gap:18px;margin-bottom:42px}
+  .menu-head p{font-size:16px}
+  .row{align-items:start;padding:14px 0}
+  .row .n{font-size:24px;padding-top:4px}
+  .row .p{font-size:16px;padding-top:7px;white-space:nowrap}
+  .lunch .img{height:390px}
+  .lunch .txt{padding:76px var(--pad)}
+  .lunch li{gap:16px;font-size:22px;line-height:1.05}
+  .lunch li b{white-space:nowrap}
+  .lunch .mini{align-items:flex-start;gap:14px}
+  .lunch .mini p{font-size:16px;padding-top:8px}
+  .drinks .list div{font-size:17px}
+  .lemonades figcaption{font-size:14px}
+  .season{min-height:0}
+  .season .big{font-size:22vw}
+  .order h2{font-size:19vw}
+  .order .btn{width:100%;justify-content:center;min-height:56px;padding:16px 20px}
+  footer{margin:0 12px 12px;padding:72px 20px 28px}
+  footer .mega{font-size:14.5vw}
+  footer .info{gap:22px;font-size:16px}
+}
 </style>
 </head>
 <body>
