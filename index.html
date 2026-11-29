@@ -341,8 +341,8 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
   <div class="copy">© 39donuts · Пончики · кофе · больше</div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -440,7 +440,7 @@ function transitionToRequestedFlavor(){
 
 showFlavor(0);
 ScrollTrigger.create({
-  trigger:show,start:'top top',end:'+='+(items.length*80)+'%',pin:true,
+  trigger:show,start:'top top',end:'+='+(items.length*32)+'%',pin:true,
   onUpdate:trigger=>{
     requestedItem=Math.min(items.length-1,Math.floor(trigger.progress*items.length));
     if(reduce){
