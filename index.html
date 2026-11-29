@@ -122,6 +122,20 @@ a{color:inherit;text-decoration:none}
   .lemonades figure:hover img{transform:translateY(-7px) rotate(-3deg)}
 }
 
+
+.menu-prices{margin-top:24px;font-size:14px;line-height:1.5}
+.milkshake-pick{margin-top:28px;border-top:1.5px solid rgba(255,241,220,.35);padding-top:18px;display:flex;gap:18px;align-items:center}
+.milkshake-pick img{width:clamp(72px,9vw,128px);height:clamp(92px,12vw,160px);object-fit:contain;filter:drop-shadow(0 8px 10px #220c3d55)}
+.milkshake-pick figcaption{font:700 clamp(23px,3vw,40px)/1 Oswald,sans-serif;text-transform:uppercase}
+.desserts{padding:clamp(44px,9vh,108px) var(--pad);background:var(--pink);color:var(--ink)}
+.desserts h2{font-size:clamp(54px,10vw,155px);color:var(--ink)}
+.dessert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,4vw,58px);margin-top:clamp(24px,5vw,60px)}
+.dessert-grid figure{background:var(--cream);border-radius:6px;padding:clamp(10px,2.5vw,30px);text-align:center;display:grid;gap:14px;align-content:start}
+.dessert-grid img{width:100%;height:clamp(108px,27vw,380px);object-fit:contain;filter:drop-shadow(0 10px 14px rgba(43,26,18,.20))}
+.dessert-grid figcaption{font:700 clamp(16px,3.2vw,43px)/1.1 Oswald,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.dessert-app-links{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px}
+.dessert-app-links a{text-decoration:underline;text-underline-offset:.2em}
+
 /* SEASON */
 .season{position:relative;background:var(--choco);color:var(--cream);padding:18vh var(--pad);overflow:hidden;min-height:110svh}
 .season .big{font-size:clamp(90px,17vw,330px);position:relative;z-index:1}
@@ -266,7 +280,7 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
 
 <section class="menu" id="menu">
   <div class="menu-head">
-    <h2 class="display reveal">Все <em>пончики</em></h2>
+    <h2 class="display reveal">Наши <em>пончики</em></h2>
     <p>Глазурь, начинка, посыпка — всё делаем сами. Наведи на пончик, чтобы рассмотреть поближе.</p>
   </div>
   <div class="cols">
@@ -278,6 +292,10 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
       <div class="row" data-img="img/banana.webp?v=2"><img src="img/banana.webp?v=2" alt=""><div class="n">Банановый<small>Банановая глазурь, шоколадные полоски</small></div><div class="p">160₽</div></div>
       <div class="row" data-img="img/cherry.webp?v=2"><img src="img/cherry.webp?v=2" alt=""><div class="n">Вишня-малина<small>Яркая ягодная глазурь, шоколадная крошка</small></div><div class="p">160₽</div></div>
       <div class="row" data-img="img/snickers.webp?v=2"><img src="img/snickers.webp?v=2" alt=""><div class="n">Сникерс<small>Карамель, арахис, шоколад</small></div><div class="p">160₽</div></div>
+      <div class="row" data-img="img/original-ring.webp"><img src="img/original-ring.webp" alt="" loading="lazy"><div class="n">Оригинальный ринг<small>Классический пончик с сахарной глазурью</small></div><div class="p">90₽</div></div>
+      <div class="row" data-img="img/nikolay-vasilenko.webp"><img src="img/nikolay-vasilenko.webp" alt="" loading="lazy"><div class="n">Николай Василенко<small>Клубничный крем, молочная глазурь и миндаль</small></div><div class="p">150₽</div></div>
+      <div class="row" data-img="img/strawberry-berliner.webp"><img src="img/strawberry-berliner.webp" alt="" loading="lazy"><div class="n">Клубничный берлинер<small>Клубничная начинка и сахарная пудра</small></div></div>
+      <div class="row" data-img="img/nut-ponchibon.webp"><img src="img/nut-ponchibon.webp" alt="" loading="lazy"><div class="n">Ореховый пончибон<small>Карамель, сливочный крем и орехи</small></div></div>
     </div>
     <div>
       <div class="row" data-img="img/chocring.webp?v=2"><img src="img/chocring.webp?v=2" alt=""><div class="n">Шоколадный ринг<small>Двойной шоколад</small></div><div class="p">160₽</div></div>
@@ -287,8 +305,12 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
       <div class="row" data-img="img/bueno.webp?v=2"><img src="img/bueno.webp?v=2" alt=""><div class="n">Буэно<small>Kinder Bueno, шоколадная посыпка</small></div><div class="p">190₽</div></div>
       <div class="row" data-img="img/cashew.webp?v=2"><img src="img/cashew.webp?v=2" alt=""><div class="n">Кешью<small>Карамель и жареный кешью</small></div><div class="p">220₽</div></div>
       <div class="row" data-img="img/lotus.webp?v=2"><img src="img/lotus.webp?v=2" alt=""><div class="n">Лотус<small>Печенье Biscoff, карамельный крем</small></div><div class="p">350₽</div></div>
+      <div class="row" data-img="img/kataifi.webp"><img src="img/kataifi.webp" alt="" loading="lazy"><div class="n">Катаифи<small>Фисташковая глазурь и хрустящее тесто катаифи</small></div><div class="p">180₽</div></div>
+      <div class="row" data-img="img/pistachio.webp"><img src="img/pistachio.webp" alt="" loading="lazy"><div class="n">Фисташковый<small>Фисташковый крем и дроблёные фисташки</small></div><div class="p">180₽</div></div>
+      <div class="row" data-img="img/caramel-crispy.webp"><img src="img/caramel-crispy.webp" alt="" loading="lazy"><div class="n">Карамель-криспи<small>Карамель и хрустящая посыпка</small></div><div class="p">180₽</div></div>
     </div>
   </div>
+  <p class="menu-prices">Цены и наличие зависят от кофейни.</p>
 </section>
 <img class="cursor-donut" src="img/pink.webp?v=2" alt="">
 
@@ -307,6 +329,7 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
       <div>Гранатовый тоник<b>300₽</b></div><div>Урбеч шейк<b>350₽</b></div>
       <div>Смузи и фреши<b>350₽</b></div>
     </div>
+    <figure class="milkshake-pick"><img src="img/milkshake.webp" alt="" loading="lazy"><figcaption>Милкшейк</figcaption></figure>
   </div>
   <section class="lemonade-display" aria-labelledby="lemonade-title">
     <div class="lemonade-heading">
@@ -322,6 +345,19 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
       <figure style="--glow:255,206,67"><img src="img/lemonade-mango.webp" alt="" loading="lazy"><figcaption>Манго-маракуйя</figcaption></figure>
     </div>
   </section>
+</section>
+
+<section class="desserts" id="desserts" aria-labelledby="desserts-title">
+  <h2 class="display" id="desserts-title">Десерты</h2>
+  <div class="dessert-grid">
+    <figure><img src="img/berry-dessert.webp" alt="" loading="lazy"><figcaption>Ягодный десерт</figcaption></figure>
+    <figure><img src="img/ice-cream.webp" alt="" loading="lazy"><figcaption>Мороженое</figcaption></figure>
+  </div>
+  <div class="dessert-app-links">
+    <span>Ассортимент и цены в приложении</span>
+    <a href="https://apps.apple.com/ru/app/id6753981054">App Store</a>
+    <a href="https://www.rustore.ru/catalog/app/ru.donuts39">RuStore</a>
+  </div>
 </section>
 
 <section class="season">
