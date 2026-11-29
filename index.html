@@ -151,20 +151,6 @@ a{color:inherit;text-decoration:none}
 .order .spin{position:absolute;width:clamp(90px,14vw,220px);z-index:0}
 .order h2,.steps,.order .btn{position:relative;z-index:1}
 
-/* COFFEE SHOPS */
-#contacts{scroll-margin-top:95px}
-.locations{padding:clamp(48px,9vh,96px) var(--pad);margin:0 var(--pad) var(--pad);background:var(--lav);border-radius:6px}
-.locations h2{font-size:clamp(46px,8vw,118px);color:var(--ink)}
-.locations .location-intro{margin:18px 0 26px}
-.location-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.location-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(16px,3vw,28px);background:var(--cream);border-radius:6px}
-.location-card h3{font-family:Oswald,sans-serif;font-size:clamp(24px,2.5vw,34px);line-height:1.15}
-.location-card p{font-size:15px;line-height:1.5}
-.location-card .location-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:auto;padding-top:6px}
-.info-link{text-decoration:underline;text-underline-offset:.2em}
-.menu-head .info-link{display:inline-block;margin-top:8px}
-.order .order-contact{position:relative;z-index:1;margin-top:18px}
-
 /* FOOTER */
 footer{margin:0 var(--pad) var(--pad);background:var(--orange);border-radius:6px;padding:10vh var(--pad) 30px;text-align:center;overflow:hidden;position:relative}
 footer .mega{font-family:Unbounded;font-weight:900;font-size:12.4vw;letter-spacing:-.06em;line-height:.9;white-space:nowrap}
@@ -239,8 +225,8 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
   <img class="floaty" data-d=".3" src="img/raffaello.webp?v=2" alt="" style="width:5vw;left:30%;top:13%">
   <img class="floaty" data-d=".8" src="img/lotus.webp?v=2" alt="" style="width:7vw;right:28%;top:70%">
   <div class="marquee"><div class="track">
-    <span>Свежие каждое утро</span><span>Доставка до двери</span><span>Кофейни в Грозном</span><span>Кофе · пончики · больше</span><span>Грозный, Угрюмова 71</span>
-    <span>Свежие каждое утро</span><span>Доставка до двери</span><span>Кофейни в Грозном</span><span>Кофе · пончики · больше</span><span>Грозный, Угрюмова 71</span>
+    <span>Свежие каждое утро</span><span>Доставка до двери</span><span>Каждый день 9:00–23:00</span><span>Кофе · пончики · больше</span><span>Грозный, Угрюмова 71</span>
+    <span>Свежие каждое утро</span><span>Доставка до двери</span><span>Каждый день 9:00–23:00</span><span>Кофе · пончики · больше</span><span>Грозный, Угрюмова 71</span>
   </div></div>
 </header>
 
@@ -255,20 +241,21 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
 
 <section class="story" id="story">
   <div class="l">
-    <h2 class="display">От 39 м²<br>до ∞</h2>
+    <h2 class="display">От 39м²<br>до ∞</h2>
     <span class="tag">Маленькое место — большие пончики</span>
-    <p>В 2023 году Ибрагим Токкаев открыл первую кофейню площадью 39 м². Дизайнер в шутку назвал её «недосорокметров». Так у 39 donuts появилось имя, а из одной кофейни выросла сеть. <a class="info-link" href="https://www.39donuts.ru/">История 39 donuts</a>.</p>
+    <p>Мы начинали с крошечной точки, где помещались только печь, кофемашина и очередь. Сегодня у нас 62 тысячи друзей, а пончики всё так же готовятся каждое утро — и всё так же исчезают к вечеру.</p>
   </div>
   <div class="r">
     <div class="ph" data-par><img src="img/tiramisu.webp?v=2" alt="Пончик Тирамису с чаем"></div>
     <div class="ph2"><img src="img/pumpkin.webp?v=2" alt="Тыквенный пончик"></div>
+    <div class="flower"><svg viewBox="0 0 100 100"><g fill="var(--purple)"><circle cx="50" cy="24" r="22"/><circle cx="74.7" cy="42" r="22"/><circle cx="65.3" cy="71" r="22"/><circle cx="34.7" cy="71" r="22"/><circle cx="25.3" cy="42" r="22"/><circle cx="50" cy="50" r="26"/></g></svg><b>5.0★</b></div>
   </div>
 </section>
 
 <section class="menu" id="menu">
   <div class="menu-head">
     <h2 class="display reveal">Все <em>пончики</em></h2>
-    <p>Ассортимент и цены уточняйте в выбранной кофейне.<br><a class="info-link" href="https://39donuts.clients.site/">Каталог кофейни на Угрюмова</a></p>
+    <p>Глазурь, начинка, посыпка — всё делаем сами. Наведи на пончик, чтобы рассмотреть поближе.</p>
   </div>
   <div class="cols">
     <div>
@@ -339,53 +326,19 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
   <img class="spin" src="img/strawberry.webp?v=2" alt="" style="right:5%;bottom:14%">
   <h2 class="display reveal">Привезём<br><span class="o">к двери</span></h2>
   <div class="steps">
-    <div class="step"><i>1</i><h3>Выбери</h3><p>Открой каталог и уточни, какие вкусы есть в наличии.</p></div>
-    <div class="step"><i>2</i><h3>Напиши</h3><p>Напиши в WhatsApp, какие пончики и сколько штук хочешь заказать.</p></div>
-    <div class="step"><i>3</i><h3>Доставка или самовывоз</h3><p>Уточни стоимость и время доставки или договорись, когда забрать заказ.</p></div>
+    <div class="step"><i>1</i><h3>Выбери</h3><p>Пончики, кофе, лимонады — всё меню доступно на доставку.</p></div>
+    <div class="step"><i>2</i><h3>Напиши</h3><p>Отправь заказ в WhatsApp — ответим за пару минут.</p></div>
+    <div class="step"><i>3</i><h3>Спасай понедельник</h3><p>Курьер привезёт всё свежим и тёплым прямо до двери.</p></div>
   </div>
   <a class="btn" href="https://wa.me/79288889971" target="_blank" rel="noopener"><span>Заказать в WhatsApp →</span></a>
-  <p class="order-contact"><a class="info-link" href="tel:+79288889971">Позвонить в кофейню</a></p>
 </section>
 
-<section class="locations" id="contacts" aria-labelledby="locations-title">
-  <h2 class="display" id="locations-title">Кофейни в Грозном</h2>
-  <p class="location-intro">Выберите кофейню и проверьте её часы работы перед визитом.</p>
-  <div class="location-grid">
-    <article class="location-card">
-      <h3>Угрюмова, 71</h3>
-      <p>Доставка, заказ навынос и летняя веранда.</p>
-      <p>Открывается в 09:00. Яндекс Карты указывают закрытие в 22:00, а в Instagram указан график до 23:00. Уточнить время можно по телефону.</p>
-      <div class="location-links">
-        <a class="info-link" href="https://yandex.com/maps/org/39_donuts/8721473146/">На Яндекс Картах</a>
-        <a class="info-link" href="tel:+79288889971">+7 928 888-99-71</a>
-      </div>
-    </article>
-    <article class="location-card">
-      <h3>Проспект В. В. Путина, 5А</h3>
-      <p>Ежедневно 09:00–23:00 по данным Яндекс Карт.</p>
-      <div class="location-links">
-        <a class="info-link" href="https://yandex.com/maps/org/39_donuts/90148545018/">На Яндекс Картах</a>
-        <a class="info-link" href="tel:+79659540039">+7 965 954-00-39</a>
-      </div>
-    </article>
-    <article class="location-card">
-      <h3>Лорсанова, 1Б/1</h3>
-      <p>Кофе и пончики навынос.</p>
-      <p>Ежедневно 09:00–19:30 по данным Яндекс Карт.</p>
-      <div class="location-links">
-        <a class="info-link" href="https://yandex.com/maps/org/39donuts/48797931102/">На Яндекс Картах</a>
-        <a class="info-link" href="tel:+79290072507">+7 929 007-25-07</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<footer>
+<footer id="contacts">
   <div class="mega"><b>39</b><span>donuts</span></div>
   <div class="info">
-    <div><h5>Где мы</h5><a href="#contacts">Кофейни в Грозном</a><br><a href="https://2gis.ru/grozny/search/39%20donuts">Поиск в 2ГИС</a></div>
-    <div><h5>Связь</h5><a href="tel:+79288889971">+7 928 888-99-71</a><br><a href="https://wa.me/79288889971">WhatsApp</a></div>
-    <div><h5>Соцсети</h5><a href="https://www.instagram.com/39donuts/">Instagram @39donuts</a><br><a href="https://t.me/ponchini_donuts">Telegram Ponchini Donuts</a></div>
+    <div><h5>Адрес</h5>Грозный,<br>ул. Г.А. Угрюмова, 71</div>
+    <div><h5>Часы</h5>Каждый день<br>9:00 — 23:00</div>
+    <div><h5>Связь</h5><a href="tel:+79288889971">+7 928 888-99-71</a><br><a href="https://instagram.com/39donuts" target="_blank" rel="noopener">Instagram @39donuts</a></div>
   </div>
   <div class="copy">© 39donuts · Пончики · кофе · больше</div>
 </footer>
