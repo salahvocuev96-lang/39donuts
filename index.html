@@ -99,9 +99,10 @@ a{color:inherit;text-decoration:none}
 .menu-head h2{font-size:clamp(70px,12vw,230px)}
 .menu-head h2 em{font-style:normal;color:var(--orange)}
 .menu-head p{max-width:340px;font-size:17px;line-height:1.5}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6vw}
 .row{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:20px;padding:18px 0;border-top:1.5px solid var(--ink);cursor:default;position:relative}
-.row:last-child{border-bottom:1.5px solid var(--ink)}
+.cols>.row:last-child{border-bottom:1.5px solid var(--ink)}
+@media (min-width:901px){.cols>.row:nth-last-child(2){border-bottom:1.5px solid var(--ink)}}
 .row img{width:56px;height:56px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .row:hover img{transform:rotate(90deg) scale(1.15)}
 .row .n{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s}
@@ -133,9 +134,6 @@ a{color:inherit;text-decoration:none}
 }
 
 
-.more-donuts{margin-top:clamp(32px,7vh,80px);scroll-margin-top:105px}
-.more-donuts h3{font-size:clamp(34px,6vw,90px);margin-bottom:12px}
-.more-donuts p{margin-bottom:24px;font-size:14px}
 .menu-prices{margin-top:24px;font-size:14px;line-height:1.5}
 
 /* SEASON */
@@ -329,54 +327,30 @@ section[id],footer[id]{scroll-margin-top:96px}
 <section class="menu" id="menu">
   <div class="menu-head">
     <h2 class="display reveal">Наши <em>пончики</em></h2>
-    <p>Глазурь, начинка, посыпка — всё делаем сами. Наведи на пончик, чтобы рассмотреть поближе.</p>
+    <p>20 позиций из каталога приложения 39donuts.</p>
   </div>
   <div class="cols">
-    <div>
-      <div class="row" data-img="img/pink.webp?v=2"><img src="img/pink.webp?v=2" alt=""><div class="n">Розовый<small>Ягодная глазурь, радужная посыпка</small></div><div class="p">140₽</div></div>
-      <div class="row" data-img="img/blue.webp?v=2"><img src="img/blue.webp?v=2" alt=""><div class="n">Синий<small>Тот самый, из мультиков</small></div><div class="p">140₽</div></div>
-      <div class="row" data-img="img/poppy.webp?v=2"><img src="img/poppy.webp?v=2" alt=""><div class="n">Маковый<small>Шоколад, мак, белая глазурь</small></div><div class="p">140₽</div></div>
-      <div class="row" data-img="img/raffaello.webp?v=2"><img src="img/raffaello.webp?v=2" alt=""><div class="n">Рафаэлло<small>Кокосовая стружка, сливочный крем</small></div><div class="p">160₽</div></div>
-      <div class="row" data-img="img/banana.webp?v=2"><img src="img/banana.webp?v=2" alt=""><div class="n">Банановый<small>Банановая глазурь, шоколадные полоски</small></div><div class="p">160₽</div></div>
-      <div class="row" data-img="img/cherry.webp?v=2"><img src="img/cherry.webp?v=2" alt=""><div class="n">Вишня-малина<small>Яркая ягодная глазурь, шоколадная крошка</small></div><div class="p">160₽</div></div>
-      <div class="row" data-img="img/snickers.webp?v=2"><img src="img/snickers.webp?v=2" alt=""><div class="n">Сникерс<small>Карамель, арахис, шоколад</small></div><div class="p">160₽</div></div>
-      <div class="row" data-img="img/original-ring.webp"><img src="img/original-ring.webp" alt="" loading="lazy"><div class="n">Оригинальный ринг<small>Классический пончик с сахарной глазурью</small></div><div class="p">90₽</div></div>
-      <div class="row" data-img="img/nikolay-vasilenko.webp"><img src="img/nikolay-vasilenko.webp" alt="" loading="lazy"><div class="n">Николай Василенко<small>Клубничный крем, молочная глазурь и миндаль</small></div><div class="p">150₽</div></div>
-      <div class="row" data-img="img/strawberry-berliner.webp"><img src="img/strawberry-berliner.webp" alt="" loading="lazy"><div class="n">Клубничный берлинер<small>Клубничная начинка и сахарная пудра</small></div></div>
-      <div class="row" data-img="img/nut-ponchibon.webp"><img src="img/nut-ponchibon.webp" alt="" loading="lazy"><div class="n">Ореховый пончибон<small>Карамель, сливочный крем и орехи</small></div></div>
-    </div>
-    <div>
-      <div class="row" data-img="img/chocring.webp?v=2"><img src="img/chocring.webp?v=2" alt=""><div class="n">Шоколадный ринг<small>Двойной шоколад</small></div><div class="p">160₽</div></div>
-      <div class="row" data-img="img/strawberry.webp?v=2"><img src="img/strawberry.webp?v=2" alt=""><div class="n">Клубничный<small>Клубничная глазурь, сублимированная малина</small></div><div class="p">190₽</div></div>
-      <div class="row" data-img="img/oreo.webp?v=2"><img src="img/oreo.webp?v=2" alt=""><div class="n">Орео<small>Сливочный крем, печенье Oreo</small></div><div class="p">190₽</div></div>
-      <div class="row" data-img="img/nutella.webp?v=2"><img src="img/nutella.webp?v=2" alt=""><div class="n">Нутелла<small>Внутри и сверху — Nutella</small></div><div class="p">190₽</div></div>
-      <div class="row" data-img="img/bueno.webp?v=2"><img src="img/bueno.webp?v=2" alt=""><div class="n">Буэно<small>Kinder Bueno, шоколадная посыпка</small></div><div class="p">190₽</div></div>
-      <div class="row" data-img="img/cashew.webp?v=2"><img src="img/cashew.webp?v=2" alt=""><div class="n">Кешью<small>Карамель и жареный кешью</small></div><div class="p">220₽</div></div>
-      <div class="row" data-img="img/lotus.webp?v=2"><img src="img/lotus.webp?v=2" alt=""><div class="n">Лотус<small>Печенье Biscoff, карамельный крем</small></div><div class="p">350₽</div></div>
-      <div class="row" data-img="img/kataifi.webp"><img src="img/kataifi.webp" alt="" loading="lazy"><div class="n">Катаифи<small>Фисташковая глазурь и хрустящее тесто катаифи</small></div><div class="p">180₽</div></div>
-      <div class="row" data-img="img/pistachio.webp"><img src="img/pistachio.webp" alt="" loading="lazy"><div class="n">Фисташковый<small>Фисташковый крем и дроблёные фисташки</small></div><div class="p">180₽</div></div>
-      <div class="row" data-img="img/caramel-crispy.webp"><img src="img/caramel-crispy.webp" alt="" loading="lazy"><div class="n">Карамель-криспи<small>Карамель и хрустящая посыпка</small></div><div class="p">180₽</div></div>
-    </div>
+    <div class="row" data-img="img/cheesedonut-strawberry.webp"><img src="img/cheesedonut-strawberry.webp" alt="" loading="lazy"><div class="n">Чиздонат клубничный</div><div class="p">350₽</div></div>
+    <div class="row" data-img="img/cheesedonut-cherry.webp"><img src="img/cheesedonut-cherry.webp" alt="" loading="lazy"><div class="n">Чиздонат вишня</div><div class="p">350₽</div></div>
+    <div class="row" data-img="img/cheesedonut-lotus.webp"><img src="img/cheesedonut-lotus.webp" alt="" loading="lazy"><div class="n">Чиздонат Лотус</div><div class="p">350₽</div></div>
+    <div class="row" data-img="img/mini-donut-mix.webp"><img src="img/mini-donut-mix.webp" alt="" loading="lazy"><div class="n">Мини-пончики микс</div><div class="p">300₽</div></div>
+    <div class="row" data-img="img/pumpkin-ring.webp"><img src="img/pumpkin-ring.webp" alt="" loading="lazy"><div class="n">Тыквенный пончик</div><div class="p">160₽</div></div>
+    <div class="row" data-img="img/tiramisu-ring.webp"><img src="img/tiramisu-ring.webp" alt="" loading="lazy"><div class="n">Тирамису пончик</div><div class="p">190₽</div></div>
+    <div class="row" data-img="img/snickers.webp?v=2"><img src="img/snickers.webp?v=2" alt="" loading="lazy"><div class="n">Сникерс пончик</div><div class="p">160₽</div></div>
+    <div class="row" data-img="img/blue.webp?v=2"><img src="img/blue.webp?v=2" alt="" loading="lazy"><div class="n">Синий пончик</div><div class="p">140₽</div></div>
+    <div class="row" data-img="img/pink.webp?v=2"><img src="img/pink.webp?v=2" alt="" loading="lazy"><div class="n">Розовый пончик</div><div class="p">140₽</div></div>
+    <div class="row" data-img="img/raffaello.webp?v=2"><img src="img/raffaello.webp?v=2" alt="" loading="lazy"><div class="n">Рафаэлло пончик</div><div class="p">160₽</div></div>
+    <div class="row" data-img="img/chocring.webp?v=2"><img src="img/chocring.webp?v=2" alt="" loading="lazy"><div class="n">Шоколадный ринг</div><div class="p">160₽</div></div>
+    <div class="row" data-img="img/oreo.webp?v=2"><img src="img/oreo.webp?v=2" alt="" loading="lazy"><div class="n">Орео пончик</div><div class="p">190₽</div></div>
+    <div class="row" data-img="img/nutella.webp?v=2"><img src="img/nutella.webp?v=2" alt="" loading="lazy"><div class="n">Нутелла пончик</div><div class="p">190₽</div></div>
+    <div class="row" data-img="img/lotus.webp?v=2"><img src="img/lotus.webp?v=2" alt="" loading="lazy"><div class="n">Лотус пончик</div><div class="p">350₽</div></div>
+    <div class="row" data-img="img/strawberry.webp?v=2"><img src="img/strawberry.webp?v=2" alt="" loading="lazy"><div class="n">Клубничный пончик</div><div class="p">190₽</div></div>
+    <div class="row" data-img="img/cashew.webp?v=2"><img src="img/cashew.webp?v=2" alt="" loading="lazy"><div class="n">Пончик кешью</div><div class="p">220₽</div></div>
+    <div class="row" data-img="img/cherry.webp?v=2"><img src="img/cherry.webp?v=2" alt="" loading="lazy"><div class="n">Вишня-малина пончик</div><div class="p">160₽</div></div>
+    <div class="row" data-img="img/bueno.webp?v=2"><img src="img/bueno.webp?v=2" alt="" loading="lazy"><div class="n">Буэно пончик</div><div class="p">190₽</div></div>
+    <div class="row" data-img="img/banana.webp?v=2"><img src="img/banana.webp?v=2" alt="" loading="lazy"><div class="n">Банановый пончик</div><div class="p">160₽</div></div>
+    <div class="row" data-img="img/mini-donut-nutella.webp"><img src="img/mini-donut-nutella.webp" alt="" loading="lazy"><div class="n">Мини-пончики с нутеллой</div><div class="p">300₽</div></div>
   </div>
-  <section class="more-donuts" id="more-donuts" aria-labelledby="more-donuts-title">
-    <h3 class="display" id="more-donuts-title">Другие вкусы</h3>
-    <p>Подборка из меню 39donuts в Шали и Астане.</p>
-    <div class="cols">
-      <div>
-        <div class="row" data-img="img/peanut-donut.webp"><img src="img/peanut-donut.webp" alt="" loading="lazy"><div class="n">Арахисовый<small>Карамельная глазурь, арахисовый крем и орешки</small></div></div>
-        <div class="row" data-img="img/dubai-donut.webp"><img src="img/dubai-donut.webp" alt="" loading="lazy"><div class="n">Дубайский<small>Шоколад, фисташковая паста и хрустящее катаифи</small></div></div>
-        <div class="row" data-img="img/date-donut.webp"><img src="img/date-donut.webp" alt="" loading="lazy"><div class="n">Финиковый<small>Финиковый крем и орехи</small></div></div>
-        <div class="row" data-img="img/berliner-vanilla.webp"><img src="img/berliner-vanilla.webp" alt="" loading="lazy"><div class="n">Ванильный берлинер</div></div>
-        <div class="row" data-img="img/berliner-mix.webp"><img src="img/berliner-mix.webp" alt="" loading="lazy"><div class="n">Микс берлинер</div></div>
-      </div>
-      <div>
-        <div class="row" data-img="img/berliner-chocolate.webp"><img src="img/berliner-chocolate.webp" alt="" loading="lazy"><div class="n">Шоколадный берлинер</div></div>
-        <div class="row" data-img="img/berliner-nut.webp"><img src="img/berliner-nut.webp" alt="" loading="lazy"><div class="n">Ореховый берлинер</div></div>
-        <div class="row" data-img="img/berliner-pistachio.webp"><img src="img/berliner-pistachio.webp" alt="" loading="lazy"><div class="n">Фисташковый берлинер</div></div>
-        <div class="row" data-img="img/berliner-bueno.webp"><img src="img/berliner-bueno.webp" alt="" loading="lazy"><div class="n">Буэно берлинер</div></div>
-      </div>
-    </div>
-  </section>
   <p class="menu-prices">Цены и наличие зависят от кофейни.</p>
 </section>
 <img class="cursor-donut" src="img/pink.webp?v=2" alt="">
