@@ -124,6 +124,11 @@ a{color:inherit;text-decoration:none}
 .drink-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,20px)}
 .drink-card{min-width:0;background:#fff1dc18;border:1px solid #fff1dc38;border-radius:6px;padding:clamp(9px,1.6vw,22px)}
 .drink-card img{width:100%;height:clamp(103px,14vw,190px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #24133e66)}
+.drink-photo{position:relative}
+.drink-photo-brand{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);font:900 clamp(8px,1vw,14px)/1 Unbounded,sans-serif;letter-spacing:-.055em;color:#25181d;opacity:.92;white-space:nowrap;pointer-events:none}
+.drink-photo--dark .drink-photo-brand{color:var(--cream)}
+.drink-photo--espresso .drink-photo-brand{top:70%}
+@media (max-width:900px){.drink-photo-brand{font-size:clamp(8px,2vw,13px)}}
 .drink-card h4{font:700 clamp(19px,2vw,31px)/1.1 Oswald,sans-serif;overflow-wrap:anywhere;margin:12px 0 8px}
 .drink-options,.drink-extra-list{list-style:none}
 .drink-options li,.drink-extra-list li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-top:1px solid #fff1dc45;padding:8px 0;font-size:clamp(12px,1.25vw,16px);line-height:1.2}
@@ -384,14 +389,20 @@ section[id],footer[id]{scroll-margin-top:96px}
       <h3 id="hot-drinks-title">Горячие напитки</h3>
       <div class="drink-grid">
         <article class="drink-card">
-          <img src="img/drink-nut-mocha.webp" alt="" loading="lazy">
+          <div class="drink-photo">
+            <img src="img/drink-nut-mocha.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Орех мокко</h4>
           <ul class="drink-options">
             <li><b>350 ₽</b></li>
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-latte.webp" alt="" loading="lazy">
+          <div class="drink-photo">
+            <img src="img/drink-latte.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Латте</h4>
           <ul class="drink-options">
             <li><span>350 мл</span><b>280 ₽</b></li>
@@ -399,7 +410,10 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-flat-white.webp" alt="" loading="lazy">
+          <div class="drink-photo">
+            <img src="img/drink-flat-white.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Флэт уайт</h4>
           <ul class="drink-options">
             <li><span>250 мл</span><b>220 ₽</b></li>
@@ -407,7 +421,10 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-cappuccino.webp" alt="" loading="lazy">
+          <div class="drink-photo drink-photo--dark">
+            <img src="img/drink-cappuccino.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Капучино</h4>
           <ul class="drink-options">
             <li><span>250 мл</span><b>220 ₽</b></li>
@@ -417,28 +434,40 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-urbech-raf.webp" alt="" loading="lazy">
+          <div class="drink-photo drink-photo--dark">
+            <img src="img/drink-urbech-raf.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Раф урбеч</h4>
           <ul class="drink-options">
             <li><span>350 мл</span><b>350 ₽</b></li>
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-classic-raf.webp" alt="" loading="lazy">
+          <div class="drink-photo drink-photo--dark">
+            <img src="img/drink-classic-raf.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Раф классический</h4>
           <ul class="drink-options">
             <li><span>350 мл</span><b>360 ₽</b></li>
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-americano.webp" alt="" loading="lazy">
+          <div class="drink-photo">
+            <img src="img/drink-americano.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Американо</h4>
           <ul class="drink-options">
             <li><span>250 мл</span><b>180 ₽</b></li>
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-espresso.webp" alt="" loading="lazy">
+          <div class="drink-photo drink-photo--dark drink-photo--espresso">
+            <img src="img/drink-espresso.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Эспрессо</h4>
           <ul class="drink-options">
             <li><span>60 мл</span><b>180 ₽</b></li>
@@ -451,14 +480,20 @@ section[id],footer[id]{scroll-margin-top:96px}
       <h3 id="cold-drinks-title">Холодные напитки</h3>
       <div class="drink-grid">
         <article class="drink-card">
-          <img src="img/drink-pomegranate-tonic.webp" alt="" loading="lazy">
+          <div class="drink-photo drink-photo--dark">
+            <img src="img/drink-pomegranate-tonic.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Гранатовый тоник</h4>
           <ul class="drink-options">
             <li><span>350 мл</span><b>300 ₽</b></li>
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-iced-latte.webp" alt="" loading="lazy">
+          <div class="drink-photo">
+            <img src="img/drink-iced-latte.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Айс-латте</h4>
           <ul class="drink-options">
             <li><span>350 мл</span><b>280 ₽</b></li>
@@ -466,14 +501,20 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-bumble.webp" alt="" loading="lazy">
+          <div class="drink-photo">
+            <img src="img/drink-bumble.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Бамбл</h4>
           <ul class="drink-options">
             <li><span>350 мл</span><b>300 ₽</b></li>
           </ul>
         </article>
         <article class="drink-card">
-          <img src="img/drink-urbech-shake.webp" alt="" loading="lazy">
+          <div class="drink-photo">
+            <img src="img/drink-urbech-shake.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
           <h4>Урбеч шейк</h4>
           <ul class="drink-options">
             <li><span>350 мл</span><b>350 ₽</b></li>
