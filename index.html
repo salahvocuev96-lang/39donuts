@@ -147,13 +147,13 @@ a{color:inherit;text-decoration:none}
 .lemonade-heading h3{text-transform:uppercase}
 .lemonade-heading p{color:var(--yellow);white-space:nowrap}
 .drinks .lemonades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,3vw,44px) clamp(6px,1.5vw,22px);align-items:start;text-align:center}
-.lemonades figure{position:relative;isolation:isolate}
-.lemonades figure::before{content:"";position:absolute;z-index:-1;inset:12% -6% 12%;background:radial-gradient(ellipse,rgba(var(--glow),.4),rgba(var(--glow),0) 70%);pointer-events:none}
-.lemonades img{width:100%;height:clamp(120px,18vw,260px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 14px rgba(34,12,61,.32))}
+.lemonades button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;border-radius:5px}
+.lemonades button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.lemonades img{width:100%;height:clamp(120px,18vw,260px);object-fit:contain;object-position:center bottom;transform-origin:50% 80%;filter:drop-shadow(0 12px 14px rgba(34,12,61,.32))}
 .lemonades figcaption{margin-top:14px;font:500 clamp(13px,1.5vw,20px)/1.2 Oswald,sans-serif;overflow-wrap:anywhere;text-wrap:balance}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .lemonades img{transition:transform .32s cubic-bezier(.2,.7,.25,1)}
-  .lemonades figure:hover img{transform:translateY(-7px) rotate(-3deg)}
+  .lemonades button{transition:transform .32s cubic-bezier(.2,.7,.25,1)}
+  .lemonades button:hover{transform:translateY(-7px) rotate(-3deg)}
 }
 
 
@@ -525,12 +525,12 @@ section[id],footer[id]{scroll-margin-top:96px}
         <p>350 ₽</p>
       </div>
       <div class="lemonades">
-        <figure style="--glow:180,229,89"><img src="img/lemonade-mojito.webp" alt="" loading="lazy"><figcaption>Мохито</figcaption></figure>
-        <figure style="--glow:255,157,57"><img src="img/lemonade-tropical.webp" alt="" loading="lazy"><figcaption>Тропический микс</figcaption></figure>
-        <figure style="--glow:255,99,133"><img src="img/lemonade-raspberry.webp" alt="" loading="lazy"><figcaption>Малина-маракуйя</figcaption></figure>
-        <figure style="--glow:252,96,110"><img src="img/lemonade-cherry-lime.webp" alt="" loading="lazy"><figcaption>Вишня-лайм</figcaption></figure>
-        <figure style="--glow:59,223,205"><img src="img/lemonade-energy.webp" alt="" loading="lazy"><figcaption>Энерджи</figcaption></figure>
-        <figure style="--glow:255,206,67"><img src="img/lemonade-mango.webp" alt="" loading="lazy"><figcaption>Манго-маракуйя</figcaption></figure>
+        <figure><button type="button" aria-label="Анимация «Мохито»"><img src="img/lemonade-mojito.webp" alt="" loading="lazy"></button><figcaption>Мохито</figcaption></figure>
+        <figure><button type="button" aria-label="Анимация «Тропический микс»"><img src="img/lemonade-tropical.webp" alt="" loading="lazy"></button><figcaption>Тропический микс</figcaption></figure>
+        <figure><button type="button" aria-label="Анимация «Малина-маракуйя»"><img src="img/lemonade-raspberry.webp" alt="" loading="lazy"></button><figcaption>Малина-маракуйя</figcaption></figure>
+        <figure><button type="button" aria-label="Анимация «Вишня-лайм»"><img src="img/lemonade-cherry-lime.webp" alt="" loading="lazy"></button><figcaption>Вишня-лайм</figcaption></figure>
+        <figure><button type="button" aria-label="Анимация «Энерджи»"><img src="img/lemonade-energy.webp" alt="" loading="lazy"></button><figcaption>Энерджи</figcaption></figure>
+        <figure><button type="button" aria-label="Анимация «Манго-маракуйя»"><img src="img/lemonade-mango.webp" alt="" loading="lazy"></button><figcaption>Манго-маракуйя</figcaption></figure>
       </div>
     </section>
 
@@ -776,6 +776,27 @@ if(desktop){
     r.addEventListener('mouseleave',()=>gsap.to(cd,{opacity:0,scale:.4,duration:.3}));
   });
 }
+// Play the cup motion on click, tap, or keyboard activation.
+const lemonadeReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.lemonades button').forEach(button=>{
+  const cup=button.querySelector('img');
+  let motion;
+  button.addEventListener('click',()=>{
+    motion?.cancel();
+    if(lemonadeReducedMotion.matches){
+      motion=cup.animate([{opacity:1},{opacity:.72},{opacity:1}],{duration:220});
+      return;
+    }
+    motion=cup.animate([
+      {transform:'translateY(0) rotate(0) scale(1)'},
+      {transform:'translateY(2px) rotate(0) scale(1.04,.94)',offset:.12},
+      {transform:'translateY(-13px) rotate(-9deg) scale(1.04)',offset:.36},
+      {transform:'translateY(-5px) rotate(6deg) scale(1.02)',offset:.59},
+      {transform:'translateY(0) rotate(-2deg) scale(1)',offset:.82},
+      {transform:'translateY(0) rotate(0) scale(1)'},
+    ],{duration:610,easing:'cubic-bezier(.22,.72,.25,1)'});
+  });
+});
 </script>
 </body>
 </html>
