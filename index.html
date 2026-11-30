@@ -129,11 +129,12 @@ a{color:inherit;text-decoration:none}
 @media (min-width:901px){#milkshakes .drink-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .drink-card{min-width:0;background:#fff1dc18;border:1px solid #fff1dc38;border-radius:6px;padding:clamp(9px,1.6vw,22px)}
 .drink-card img{width:100%;height:clamp(103px,14vw,190px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #24133e66)}
-.drink-photo{position:relative}
-.drink-photo-brand{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);font:900 clamp(8px,1vw,14px)/1 Unbounded,sans-serif;letter-spacing:-.055em;color:#25181d;opacity:.92;white-space:nowrap;pointer-events:none}
-#fruit-drinks .drink-photo-brand,#milkshakes .drink-photo-brand{top:60%;font-size:clamp(8px,.9vw,12px)}
-.drink-photo--dark .drink-photo-brand{color:var(--cream)}
-@media (max-width:900px){.drink-photo-brand{font-size:clamp(8px,2vw,13px)}}
+.drink-photo{position:relative;isolation:isolate}
+.drink-photo-brand{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%) rotate(-1deg);width:clamp(46px,5.5vw,76px);height:auto;overflow:visible;font-family:Unbounded,sans-serif;font-weight:900;letter-spacing:-.7px;color:#392c2b;opacity:.8;mix-blend-mode:multiply;pointer-events:none;filter:blur(.16px)}
+.drink-photo-brand text{font-size:17px;fill:currentColor}
+.drink-photo--glass .drink-photo-brand{top:60%;width:clamp(44px,5vw,70px);opacity:.72}
+.drink-photo--dark .drink-photo-brand{color:#f4e8d4;mix-blend-mode:screen;opacity:.76}
+@media(max-width:900px){.drink-photo-brand{width:clamp(43px,12vw,65px)}.drink-photo--glass .drink-photo-brand{width:clamp(42px,11vw,60px)}}
 .drink-card h4{font:700 clamp(19px,2vw,31px)/1.1 Oswald,sans-serif;overflow-wrap:anywhere;margin:12px 0 8px}
 .drink-options,.drink-extra-list{list-style:none}
 .drink-options li,.drink-extra-list li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-top:1px solid #fff1dc45;padding:8px 0;font-size:clamp(12px,1.25vw,16px);line-height:1.2}
@@ -405,7 +406,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo">
             <img src="img/drink-nut-mocha.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-1" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-1" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Орех мокко</h4>
           <ul class="drink-options">
@@ -415,7 +416,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo">
             <img src="img/drink-latte.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-2" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-2" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Латте</h4>
           <ul class="drink-options">
@@ -426,7 +427,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo">
             <img src="img/drink-flat-white.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-3" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-3" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Флэт уайт</h4>
           <ul class="drink-options">
@@ -437,7 +438,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo drink-photo--dark">
             <img src="img/drink-cappuccino.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-4" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-4" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Капучино</h4>
           <ul class="drink-options">
@@ -450,7 +451,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo drink-photo--dark">
             <img src="img/drink-urbech-raf.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-5" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-5" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Раф урбеч</h4>
           <ul class="drink-options">
@@ -460,7 +461,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo drink-photo--dark">
             <img src="img/drink-classic-raf.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-6" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-6" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Раф классический</h4>
           <ul class="drink-options">
@@ -470,7 +471,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo">
             <img src="img/drink-americano.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-7" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-7" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Американо</h4>
           <ul class="drink-options">
@@ -493,7 +494,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo drink-photo--dark">
             <img src="img/drink-pomegranate-tonic.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-8" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-8" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Гранатовый тоник</h4>
           <ul class="drink-options">
@@ -503,7 +504,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo">
             <img src="img/drink-iced-latte.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-9" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-9" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Айс-латте</h4>
           <ul class="drink-options">
@@ -514,7 +515,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo">
             <img src="img/drink-bumble.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-10" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-10" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Бамбл</h4>
           <ul class="drink-options">
@@ -524,7 +525,7 @@ section[id],footer[id]{scroll-margin-top:96px}
         <article class="drink-card">
           <div class="drink-photo">
             <img src="img/drink-urbech-shake.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-11" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-11" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Урбеч шейк</h4>
           <ul class="drink-options">
@@ -553,9 +554,9 @@ section[id],footer[id]{scroll-margin-top:96px}
       <h3 id="fruit-drinks-title">Смузи и фреши</h3>
       <div class="drink-grid">
         <article class="drink-card">
-          <div class="drink-photo">
+          <div class="drink-photo drink-photo--glass">
             <img src="img/drink-smoothie-orange-passionfruit.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-12" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-12" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Смузи апельсин-маракуйя</h4>
           <ul class="drink-options">
@@ -563,9 +564,9 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <div class="drink-photo">
+          <div class="drink-photo drink-photo--glass">
             <img src="img/drink-fresh-apple.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-13" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-13" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Фреш яблоко</h4>
           <ul class="drink-options">
@@ -573,9 +574,9 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <div class="drink-photo">
+          <div class="drink-photo drink-photo--glass">
             <img src="img/drink-fresh-orange.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-14" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-14" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Фреш апельсин</h4>
           <ul class="drink-options">
@@ -589,9 +590,9 @@ section[id],footer[id]{scroll-margin-top:96px}
       <h3 id="milkshakes-title">Милкшейки</h3>
       <div class="drink-grid">
         <article class="drink-card">
-          <div class="drink-photo">
+          <div class="drink-photo drink-photo--glass">
             <img src="img/drink-milkshake-strawberry.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-15" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-15" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Клубничный милкшейк</h4>
           <ul class="drink-options">
@@ -599,9 +600,9 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <div class="drink-photo">
+          <div class="drink-photo drink-photo--glass">
             <img src="img/drink-milkshake-banana.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-16" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-16" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Банановый милкшейк</h4>
           <ul class="drink-options">
@@ -609,9 +610,9 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <div class="drink-photo">
+          <div class="drink-photo drink-photo--glass">
             <img src="img/drink-milkshake-chocolate.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+            <svg class="drink-photo-brand" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><defs><path id="cup-brand-17" d="M 4 22 Q 60 30 116 22"/></defs><text text-anchor="middle"><textPath href="#cup-brand-17" startOffset="50%" textLength="107" lengthAdjust="spacingAndGlyphs">39donuts</textPath></text></svg>
           </div>
           <h4>Шоколадный милкшейк</h4>
           <ul class="drink-options">
@@ -880,7 +881,7 @@ if(desktop){
   else {let copy=el.cloneNode(true);price=copy.querySelector('b')?.textContent||'';copy.querySelector('b')?.remove();name=copy.textContent;}
   const visual=modal.querySelector('.product-visual'),info=modal.querySelector('.product-info');visual.replaceChildren();info.replaceChildren();
   modal.querySelector('h2').textContent=name.trim();
-  if(photo){let clone=photo.cloneNode(true);clone.removeAttribute('style');clone.removeAttribute('data-product-open');clone.removeAttribute('role');clone.removeAttribute('tabindex');for(const img of [clone,...clone.querySelectorAll('img')]){if(img.tagName==='IMG'){img.loading='eager';img.alt=name.trim();}}visual.append(clone);}
+  if(photo){let clone=photo.cloneNode(true);clone.removeAttribute('style');clone.removeAttribute('data-product-open');clone.removeAttribute('role');clone.removeAttribute('tabindex');for(const img of [clone,...clone.querySelectorAll('img')]){if(img.tagName==='IMG'){img.loading='eager';img.alt=name.trim();}}clone.querySelectorAll('path[id]').forEach(path=>{const oldId=path.id;path.id=oldId+'-detail';clone.querySelectorAll('textPath').forEach(text=>{if(text.getAttribute('href')==='#'+oldId)text.setAttribute('href','#'+path.id);});});visual.append(clone);}
   visual.hidden=!photo;modal.classList.toggle('product-dialog--text',!photo);
   if(options)info.append(options.cloneNode(true));else{let p=document.createElement('div');p.className='product-price';p.textContent=price;info.append(p);}
   if(description){let p=document.createElement('p');p.textContent=description;info.append(p);}
