@@ -112,18 +112,37 @@ a{color:inherit;text-decoration:none}
 .cursor-donut{position:fixed;left:0;top:0;width:220px;pointer-events:none;z-index:40;opacity:0;scale:.4;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))}
 
 /* DRINKS */
-.drinks{background:var(--purple);color:var(--cream);padding:16vh var(--pad);display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center;overflow:hidden}
-.drinks h2{font-size:clamp(70px,10vw,200px)}
+.drinks{background:var(--purple);color:var(--cream);padding:clamp(76px,14vh,150px) var(--pad);overflow:hidden;scroll-margin-top:56px}
+.drinks-content{max-width:1440px;margin-inline:auto}
+.drinks h2{font-size:clamp(62px,10vw,175px)}
 .drinks h2 span{color:var(--orange);display:block}
-.drinks .list{margin-top:6vh;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-.drinks .list div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1.5px solid rgba(255,241,220,.35);font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:clamp(16px,1.3vw,20px);letter-spacing:.03em}
-.drinks .list div b{font-family:Unbounded;font-weight:700;font-size:.85em}
-.drinks .list h4{grid-column:1/-1;font-family:Oswald;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.7;margin:24px 0 8px}
+.drinks-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,4vw,46px)}
+.drinks-links a{padding:9px 14px;border:1px solid #fff1dc88;border-radius:4px;font:500 16px Oswald,sans-serif}
+.drinks-links a:hover,.drinks-links a:focus-visible{background:var(--cream);color:var(--ink)}
+.drink-group,.drinks .lemonade-display,.drink-extras{margin-top:clamp(40px,7vw,86px);scroll-margin-top:100px}
+.drink-group h3,.drink-extras h3{font:700 clamp(26px,3.4vw,54px)/1 Oswald,sans-serif;text-transform:uppercase;margin-bottom:clamp(14px,2vw,24px)}
+.drink-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,20px)}
+.drink-card{min-width:0;background:#fff1dc18;border:1px solid #fff1dc38;border-radius:6px;padding:clamp(9px,1.6vw,22px)}
+.drink-card img{width:100%;height:clamp(103px,14vw,190px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #24133e66)}
+.drink-card h4{font:700 clamp(19px,2vw,31px)/1.1 Oswald,sans-serif;overflow-wrap:anywhere;margin:12px 0 8px}
+.drink-options,.drink-extra-list{list-style:none}
+.drink-options li,.drink-extra-list li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-top:1px solid #fff1dc45;padding:8px 0;font-size:clamp(12px,1.25vw,16px);line-height:1.2}
+.drink-options li{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:3px}
+.drink-options li span{display:contents}
+.drink-options small{grid-area:2/1/3/-1;font-size:max(11px,.87em);overflow-wrap:anywhere}
+.drink-options b{grid-area:1/2}
+.drink-options b,.drink-extra-list b{font-family:Oswald,sans-serif;color:var(--yellow);font-size:1.07em;white-space:nowrap}
+.drink-extra-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;max-width:880px}
+@media (max-width:900px){
+  .drink-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drink-card img{height:clamp(110px,27vw,182px);filter:none}
+}
+@media (max-width:520px){.drink-extra-list{grid-template-columns:1fr}}
 .lemonade-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #fff1dc66;margin-bottom:clamp(18px,3vw,34px)}
 .lemonade-heading h3,.lemonade-heading p{font:700 clamp(20px,2.4vw,36px)/1 Oswald,sans-serif}
 .lemonade-heading h3{text-transform:uppercase}
 .lemonade-heading p{color:var(--yellow);white-space:nowrap}
-.drinks .lemonades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,44px) clamp(6px,1.5vw,22px);align-items:start;text-align:center}
+.drinks .lemonades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,3vw,44px) clamp(6px,1.5vw,22px);align-items:start;text-align:center}
 .lemonades figure{position:relative;isolation:isolate}
 .lemonades figure::before{content:"";position:absolute;z-index:-1;inset:12% -6% 12%;background:radial-gradient(ellipse,rgba(var(--glow),.4),rgba(var(--glow),0) 70%);pointer-events:none}
 .lemonades img{width:100%;height:clamp(120px,18vw,260px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 14px rgba(34,12,61,.32))}
@@ -207,9 +226,7 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
   .cols{grid-template-columns:1fr}
   .row{grid-template-columns:48px 1fr auto;gap:14px}
   .row img{width:48px;height:48px}
-  .drinks{grid-template-columns:1fr}
-  .drinks .list{grid-template-columns:1fr}
-  .drinks .lemonade-display{width:100%;max-width:570px;margin-inline:auto}
+  .drinks .lemonades{grid-template-columns:repeat(3,minmax(0,1fr))}
   .lemonades img{height:clamp(110px,35vw,215px)}
   .season .cards{flex-direction:column;align-items:center;margin-top:8vh;padding:0}
   .season figure{width:78vw}
@@ -255,7 +272,6 @@ section[id],footer[id]{scroll-margin-top:96px}
   .lunch li b{white-space:nowrap}
   .lunch .mini{align-items:flex-start;gap:14px}
   .lunch .mini p{font-size:16px;padding-top:8px}
-  .drinks .list div{font-size:17px}
   .lemonades figcaption{font-size:14px}
   .season{min-height:0}
   .season .big{font-size:22vw}
@@ -356,35 +372,141 @@ section[id],footer[id]{scroll-margin-top:96px}
 <img class="cursor-donut" src="img/pink.webp?v=2" alt="">
 
 <section class="drinks" id="drinks">
-  <div>
+  <div class="drinks-content">
     <h2 class="display reveal">Кофе<span>и не только</span></h2>
-    <div class="list">
-      <h4>Горячее</h4>
-      <div>Американо<b>180₽</b></div><div>Эспрессо<b>180₽</b></div>
-      <div>Капучино<b>220₽</b></div><div>Флэт уайт<b>220₽</b></div>
-      <div>Латте<b>280₽</b></div><div>Какао-марш<b>280₽</b></div>
-      <div>Горячий шоколад<b>300₽</b></div><div>Раф урбеч<b>350₽</b></div>
-      <div>Раф классический<b>360₽</b></div><div>Зимние чаи<b>350₽</b></div>
-      <h4>Холодное</h4>
-      <div>Айс латте<b>280₽</b></div><div>Бамбл<b>300₽</b></div>
-      <div>Гранатовый тоник<b>300₽</b></div><div>Урбеч шейк<b>350₽</b></div>
-      <div>Смузи и фреши<b>350₽</b></div>
-    </div>
+    <nav class="drinks-links" aria-label="Категории напитков">
+      <a href="#hot-drinks">Горячие</a>
+      <a href="#cold-drinks">Холодные</a>
+      <a href="#lemonades">Лимонады</a>
+    </nav>
+
+    <section class="drink-group" id="hot-drinks" aria-labelledby="hot-drinks-title">
+      <h3 id="hot-drinks-title">Горячие напитки</h3>
+      <div class="drink-grid">
+        <article class="drink-card">
+          <img src="img/drink-nut-mocha.webp" alt="" loading="lazy">
+          <h4>Орех мокко</h4>
+          <ul class="drink-options">
+            <li><b>350 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-latte.webp" alt="" loading="lazy">
+          <h4>Латте</h4>
+          <ul class="drink-options">
+            <li><span>350 мл</span><b>280 ₽</b></li>
+            <li><span>350 мл<small>Альтернативное молоко</small></span><b>360 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-flat-white.webp" alt="" loading="lazy">
+          <h4>Флэт уайт</h4>
+          <ul class="drink-options">
+            <li><span>250 мл</span><b>220 ₽</b></li>
+            <li><span>250 мл<small>Альтернативное молоко</small></span><b>270 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-cappuccino.webp" alt="" loading="lazy">
+          <h4>Капучино</h4>
+          <ul class="drink-options">
+            <li><span>250 мл</span><b>220 ₽</b></li>
+            <li><span>350 мл</span><b>280 ₽</b></li>
+            <li><span>250 мл<small>Альтернативное молоко</small></span><b>290 ₽</b></li>
+            <li><span>350 мл<small>Альтернативное молоко</small></span><b>350 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-urbech-raf.webp" alt="" loading="lazy">
+          <h4>Раф урбеч</h4>
+          <ul class="drink-options">
+            <li><span>350 мл</span><b>350 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-classic-raf.webp" alt="" loading="lazy">
+          <h4>Раф классический</h4>
+          <ul class="drink-options">
+            <li><span>350 мл</span><b>360 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-americano.webp" alt="" loading="lazy">
+          <h4>Американо</h4>
+          <ul class="drink-options">
+            <li><span>250 мл</span><b>180 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-espresso.webp" alt="" loading="lazy">
+          <h4>Эспрессо</h4>
+          <ul class="drink-options">
+            <li><span>60 мл</span><b>180 ₽</b></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="drink-group" id="cold-drinks" aria-labelledby="cold-drinks-title">
+      <h3 id="cold-drinks-title">Холодные напитки</h3>
+      <div class="drink-grid">
+        <article class="drink-card">
+          <img src="img/drink-pomegranate-tonic.webp" alt="" loading="lazy">
+          <h4>Гранатовый тоник</h4>
+          <ul class="drink-options">
+            <li><span>350 мл</span><b>300 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-iced-latte.webp" alt="" loading="lazy">
+          <h4>Айс-латте</h4>
+          <ul class="drink-options">
+            <li><span>350 мл</span><b>280 ₽</b></li>
+            <li><span>350 мл<small>Альтернативное молоко</small></span><b>320 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-bumble.webp" alt="" loading="lazy">
+          <h4>Бамбл</h4>
+          <ul class="drink-options">
+            <li><span>350 мл</span><b>300 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <img src="img/drink-urbech-shake.webp" alt="" loading="lazy">
+          <h4>Урбеч шейк</h4>
+          <ul class="drink-options">
+            <li><span>350 мл</span><b>350 ₽</b></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="lemonade-display" id="lemonades" aria-labelledby="lemonade-title">
+      <div class="lemonade-heading">
+        <h3 id="lemonade-title">Лимонады</h3>
+        <p>350 ₽</p>
+      </div>
+      <div class="lemonades">
+        <figure style="--glow:180,229,89"><img src="img/lemonade-mojito.webp" alt="" loading="lazy"><figcaption>Мохито</figcaption></figure>
+        <figure style="--glow:255,157,57"><img src="img/lemonade-tropical.webp" alt="" loading="lazy"><figcaption>Тропический микс</figcaption></figure>
+        <figure style="--glow:255,99,133"><img src="img/lemonade-raspberry.webp" alt="" loading="lazy"><figcaption>Малина-маракуйя</figcaption></figure>
+        <figure style="--glow:252,96,110"><img src="img/lemonade-cherry-lime.webp" alt="" loading="lazy"><figcaption>Вишня-лайм</figcaption></figure>
+        <figure style="--glow:59,223,205"><img src="img/lemonade-energy.webp" alt="" loading="lazy"><figcaption>Энерджи</figcaption></figure>
+        <figure style="--glow:255,206,67"><img src="img/lemonade-mango.webp" alt="" loading="lazy"><figcaption>Манго-маракуйя</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="drink-extras" aria-labelledby="drink-extras-title">
+      <h3 id="drink-extras-title">Другие напитки</h3>
+      <ul class="drink-extra-list">
+        <li><span>Какао-марш</span><b>280 ₽</b></li>
+        <li><span>Горячий шоколад</span><b>300 ₽</b></li>
+        <li><span>Зимние чаи</span><b>350 ₽</b></li>
+        <li><span>Смузи и фреши</span><b>350 ₽</b></li>
+      </ul>
+    </section>
   </div>
-  <section class="lemonade-display" aria-labelledby="lemonade-title">
-    <div class="lemonade-heading">
-      <h3 id="lemonade-title">Лимонады</h3>
-      <p>350 ₽</p>
-    </div>
-    <div class="lemonades">
-      <figure style="--glow:180,229,89"><img src="img/lemonade-mojito.webp" alt="" loading="lazy"><figcaption>Мохито</figcaption></figure>
-      <figure style="--glow:255,157,57"><img src="img/lemonade-tropical.webp" alt="" loading="lazy"><figcaption>Тропический микс</figcaption></figure>
-      <figure style="--glow:255,99,133"><img src="img/lemonade-raspberry.webp" alt="" loading="lazy"><figcaption>Малина-маракуйя</figcaption></figure>
-      <figure style="--glow:252,96,110"><img src="img/lemonade-cherry-lime.webp" alt="" loading="lazy"><figcaption>Вишня-лайм</figcaption></figure>
-      <figure style="--glow:59,223,205"><img src="img/lemonade-energy.webp" alt="" loading="lazy"><figcaption>Энерджи</figcaption></figure>
-      <figure style="--glow:255,206,67"><img src="img/lemonade-mango.webp" alt="" loading="lazy"><figcaption>Манго-маракуйя</figcaption></figure>
-    </div>
-  </section>
 </section>
 
 <section class="season">
