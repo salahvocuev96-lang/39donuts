@@ -198,11 +198,11 @@ a{color:inherit;text-decoration:none}
 .step h3{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:28px;margin-bottom:10px}
 .step p{font-size:16px;line-height:1.55;opacity:.8}
 .order .btn{font-size:20px;padding:22px 40px}
-.order .spin{position:static;width:clamp(150px,18vw,240px);z-index:0}
-.order .spin:first-child{order:0}
+.order .spin{position:static;width:clamp(150px,22vw,320px);z-index:0}
+.order .spin:first-child{order:0;justify-self:start;margin-left:clamp(8px,8vw,130px)}
 .order h2{order:1}
 .order .steps{order:2}
-.order .spin:nth-child(2){order:3}
+.order .spin:nth-child(2){order:3;justify-self:end;margin-right:clamp(8px,8vw,130px)}
 .order .btn{order:4}
 .order h2,.steps,.order .btn{position:relative;z-index:1}
 
@@ -290,6 +290,7 @@ section[id],footer[id]{scroll-margin-top:96px}
   .season{min-height:0}
   .season .big{font-size:22vw}
   .order h2{font-size:19vw}
+  .order .spin{width:clamp(150px,42vw,190px)}
   .order .btn{width:100%;justify-content:center;min-height:56px;padding:16px 20px}
   footer{margin:0 12px 12px;padding:72px 20px 28px}
   footer .mega{font-size:14.5vw}
