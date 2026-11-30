@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .hero h1{color:var(--cream);text-align:center;font-size:min(13.4vw,20svh);position:relative;z-index:2;align-self:center}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line>span{display:inline-block}
-.hero-donut-frame{position:relative;z-index:3;justify-self:center;width:min(34vw,42svh,460px)}
+.hero-donut-frame{position:absolute;z-index:3;left:50%;bottom:clamp(96px,12svh,170px);transform:translateX(-50%);width:min(34vw,42svh,460px)}
 .hero-donut{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(80,30,0,.35))}
 .floaty{translate:0 var(--pointer-y,0%);rotate:var(--idle-turn,0deg);position:absolute;z-index:1;filter:drop-shadow(0 18px 22px rgba(80,30,0,.28));will-change:transform}
 .floaty.front{z-index:4}
@@ -251,7 +251,7 @@ section[id],footer[id]{scroll-margin-top:96px}
   .nav-cta .ghost{display:inline-flex;align-items:center;padding-inline:13px}
   .hero{min-height:560px;padding-top:88px}
   .hero h1{font-size:min(14vw,16svh)}
-  .hero-donut-frame{width:min(76vw,42svh)}
+  .hero-donut-frame{width:min(76vw,42svh);bottom:clamp(100px,13svh,175px)}
   .floaty{filter:drop-shadow(0 10px 14px rgba(80,30,0,.22))}
   .show{height:100svh;min-height:640px;--s:min(72vw,40svh)}
   .show .count{top:92px;bottom:auto;left:16px;font-size:14px}
@@ -308,12 +308,6 @@ section[id],footer[id]{scroll-margin-top:96px}
 <header class="hero">
   <h1 class="display"><span class="line"><span>Спасаем</span></span><span class="line"><span>понедельники</span></span></h1>
   <div class="hero-donut-frame"><img class="hero-donut" src="img/pink.webp?v=2" alt="Розовый пончик"></div>
-  <img class="floaty" data-d=".6" src="img/blue.webp?v=2" alt="" style="--float-size:12vw;--mobile-size:21vw;left:6%;top:18%">
-  <img class="floaty front" data-d="1.2" src="img/banana.webp?v=2" alt="" style="--float-size:14vw;--mobile-size:25vw;right:5%;top:58%">
-  <img class="floaty" data-d=".4" src="img/oreo.webp?v=2" alt="" style="--float-size:9vw;--mobile-size:19vw;right:16%;top:16%">
-  <img class="floaty front" data-d="1" src="img/cherry.webp?v=2" alt="" style="--float-size:13vw;--mobile-size:24vw;left:9%;top:62%">
-  <img class="floaty" data-d=".3" src="img/raffaello.webp?v=2" alt="" style="--float-size:8vw;--mobile-size:17vw;left:30%;top:13%">
-  <img class="floaty" data-d=".8" src="img/lotus.webp?v=2" alt="" style="--float-size:10vw;--mobile-size:20vw;right:28%;top:70%">
   <div class="marquee"><div class="track">
     <span>Свежие каждое утро</span><span>Доставка до двери</span><span>Каждый день 9:00–23:00</span><span>Кофе · пончики · больше</span><span>Грозный, Угрюмова 71</span>
     <span>Свежие каждое утро</span><span>Доставка до двери</span><span>Каждый день 9:00–23:00</span><span>Кофе · пончики · больше</span><span>Грозный, Угрюмова 71</span>
