@@ -90,11 +90,12 @@ a{color:inherit;text-decoration:none}
 .story h2{font-size:clamp(64px,8.6vw,170px);color:var(--cream)}
 .tag{display:inline-block;background:var(--ink);color:var(--cream);font-family:Oswald;font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(15px,1.5vw,22px);padding:14px 34px;rotate:-3deg;margin-top:28px;align-self:flex-start}
 .story .l p{margin-top:40px;max-width:430px;font-family:Oswald;font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:18px;line-height:1.35}
-.story .r{background:var(--orange);position:relative;overflow:hidden;display:grid;place-items:center}
-.story .r .ph{width:60%;aspect-ratio:985/1295;overflow:hidden;border-radius:4px;box-shadow:0 40px 60px rgba(80,30,0,.3);rotate:3deg;transform:translate(6%,-4%)}
-.story .r .ph img{width:100%;height:100%;object-fit:cover;object-position:center}
-.story .r .ph2{position:absolute;width:42%;left:6%;bottom:12%;rotate:-5deg;border-radius:4px;overflow:hidden;box-shadow:0 30px 40px rgba(80,30,0,.3)}
-.story .r .flower{right:8%;top:14%}
+.story .r{background:var(--orange);position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.5vw,24px);align-content:center;align-items:center;padding:clamp(28px,4vw,64px)}
+.story .r .ph,.story .r .ph2{width:100%;position:relative;overflow:hidden;border-radius:4px;box-shadow:0 20px 36px rgba(80,30,0,.2)}
+.story .r .ph{aspect-ratio:3/4}
+.story .r .ph2{aspect-ratio:4/5}
+.story .r .ph img,.story .r .ph2 img{width:100%;height:100%;object-fit:cover;object-position:center}
+.story .r .flower{right:4%;top:10%;z-index:2}
 
 /* MENU LIST */
 .menu{padding:16vh var(--pad) 14vh;position:relative}
@@ -225,9 +226,8 @@ footer .copy{margin-top:8vh;font-size:12px;font-family:Oswald;letter-spacing:.1e
   .show .flower{right:6vw;top:calc(50% - var(--s)/2 - 70px)}
   .story{grid-template-columns:1fr}
   .story .l{padding:14vh var(--pad) 10vh}
-  .story .r{min-height:90svh}
-  .story .r .ph{width:66%}
-  .story .r .ph2{width:46%;left:5%;bottom:13%}
+  .story .r{min-height:0;padding:52px var(--pad);gap:14px}
+  .story .r .ph,.story .r .ph2{width:100%}
   .cols{grid-template-columns:1fr}
   .row{grid-template-columns:48px 1fr auto;gap:14px}
   .row img{width:48px;height:48px}
@@ -264,8 +264,10 @@ section[id],footer[id]{scroll-margin-top:96px}
   .show .caption p{font-size:15px;line-height:1.35}
   .flavor-controls{bottom:14px;left:10px;right:10px;gap:5px}
   .flavor-controls button{min-height:40px;padding:8px 11px;font-size:13px}
-  .story .r{min-height:620px}
-  .story .r .ph2{width:58%}
+  .story .r{grid-template-columns:1fr;gap:16px;padding:48px 24px}
+  .story .r .ph{aspect-ratio:4/3}
+  .story .r .ph2{aspect-ratio:4/3}
+  .story .r .flower{width:90px;right:12px;top:24px}
   .menu,.drinks,.season,.order{padding-top:88px;padding-bottom:88px}
   .menu-head{gap:18px;margin-bottom:42px}
   .menu-head p{font-size:16px}
