@@ -188,17 +188,22 @@ a{color:inherit;text-decoration:none}
 .lunch .mini p{font-family:Oswald;text-transform:uppercase;font-weight:500;font-size:18px;line-height:1.3}
 
 /* ORDER */
-.order{padding:18vh var(--pad);text-align:center;position:relative;overflow:hidden}
+.order{padding:18vh var(--pad);text-align:center;position:relative;overflow:hidden;display:grid;justify-items:center;gap:clamp(24px,4vw,48px)}
 .order h2{font-size:clamp(60px,11vw,210px)}
 .order h2 .o{color:var(--orange)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:10vh auto 8vh;max-width:1300px;text-align:left}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto;max-width:1300px;text-align:left}
 .step{padding:28px 30px 10px;border-left:1.5px solid var(--ink)}
 .step:first-child{border-left:0}
 .step i{font-style:normal;font-family:Unbounded;font-weight:900;font-size:56px;color:var(--purple);display:block;line-height:1;margin-bottom:22px}
 .step h3{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:28px;margin-bottom:10px}
 .step p{font-size:16px;line-height:1.55;opacity:.8}
 .order .btn{font-size:20px;padding:22px 40px}
-.order .spin{position:absolute;width:clamp(90px,14vw,220px);z-index:0}
+.order .spin{position:static;width:clamp(150px,18vw,240px);z-index:0}
+.order .spin:first-child{order:0}
+.order h2{order:1}
+.order .steps{order:2}
+.order .spin:nth-child(2){order:3}
+.order .btn{order:4}
 .order h2,.steps,.order .btn{position:relative;z-index:1}
 
 /* FOOTER */
