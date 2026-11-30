@@ -127,7 +127,6 @@ a{color:inherit;text-decoration:none}
 .drink-photo{position:relative}
 .drink-photo-brand{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);font:900 clamp(8px,1vw,14px)/1 Unbounded,sans-serif;letter-spacing:-.055em;color:#25181d;opacity:.92;white-space:nowrap;pointer-events:none}
 .drink-photo--dark .drink-photo-brand{color:var(--cream)}
-.drink-photo--espresso .drink-photo-brand{top:70%}
 @media (max-width:900px){.drink-photo-brand{font-size:clamp(8px,2vw,13px)}}
 .drink-card h4{font:700 clamp(19px,2vw,31px)/1.1 Oswald,sans-serif;overflow-wrap:anywhere;margin:12px 0 8px}
 .drink-options,.drink-extra-list{list-style:none}
@@ -464,10 +463,7 @@ section[id],footer[id]{scroll-margin-top:96px}
           </ul>
         </article>
         <article class="drink-card">
-          <div class="drink-photo drink-photo--dark drink-photo--espresso">
-            <img src="img/drink-espresso.webp" alt="" loading="lazy">
-            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
-          </div>
+          <img src="img/drink-espresso.webp" alt="" loading="lazy">
           <h4>Эспрессо</h4>
           <ul class="drink-options">
             <li><span>60 мл</span><b>180 ₽</b></li>
