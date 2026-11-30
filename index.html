@@ -123,11 +123,12 @@ a{color:inherit;text-decoration:none}
 .drink-group h3,.drink-extras h3{font:700 clamp(26px,3.4vw,54px)/1 Oswald,sans-serif;text-transform:uppercase;margin-bottom:clamp(14px,2vw,24px)}
 .drink-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,20px)}
 @media (min-width:901px){#fruit-drinks .drink-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:901px){#milkshakes .drink-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .drink-card{min-width:0;background:#fff1dc18;border:1px solid #fff1dc38;border-radius:6px;padding:clamp(9px,1.6vw,22px)}
 .drink-card img{width:100%;height:clamp(103px,14vw,190px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #24133e66)}
 .drink-photo{position:relative}
 .drink-photo-brand{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);font:900 clamp(8px,1vw,14px)/1 Unbounded,sans-serif;letter-spacing:-.055em;color:#25181d;opacity:.92;white-space:nowrap;pointer-events:none}
-#fruit-drinks .drink-photo-brand{top:60%;font-size:clamp(8px,.9vw,12px)}
+#fruit-drinks .drink-photo-brand,#milkshakes .drink-photo-brand{top:60%;font-size:clamp(8px,.9vw,12px)}
 .drink-photo--dark .drink-photo-brand{color:var(--cream)}
 @media (max-width:900px){.drink-photo-brand{font-size:clamp(8px,2vw,13px)}}
 .drink-card h4{font:700 clamp(19px,2vw,31px)/1.1 Oswald,sans-serif;overflow-wrap:anywhere;margin:12px 0 8px}
@@ -379,6 +380,7 @@ section[id],footer[id]{scroll-margin-top:96px}
       <a href="#cold-drinks">Холодные</a>
       <a href="#lemonades">Лимонады</a>
       <a href="#fruit-drinks">Смузи и фреши</a>
+      <a href="#milkshakes">Милкшейки</a>
     </nav>
 
     <section class="drink-group" id="hot-drinks" aria-labelledby="hot-drinks-title">
@@ -562,6 +564,42 @@ section[id],footer[id]{scroll-margin-top:96px}
           <h4>Фреш апельсин</h4>
           <ul class="drink-options">
             <li><b>350 ₽</b></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="drink-group" id="milkshakes" aria-labelledby="milkshakes-title">
+      <h3 id="milkshakes-title">Милкшейки</h3>
+      <div class="drink-grid">
+        <article class="drink-card">
+          <div class="drink-photo">
+            <img src="img/drink-milkshake-strawberry.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
+          <h4>Клубничный милкшейк</h4>
+          <ul class="drink-options">
+            <li><b>300 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <div class="drink-photo">
+            <img src="img/drink-milkshake-banana.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
+          <h4>Банановый милкшейк</h4>
+          <ul class="drink-options">
+            <li><b>300 ₽</b></li>
+          </ul>
+        </article>
+        <article class="drink-card">
+          <div class="drink-photo">
+            <img src="img/drink-milkshake-chocolate.webp" alt="" loading="lazy">
+            <span class="drink-photo-brand" aria-hidden="true">39donuts</span>
+          </div>
+          <h4>Шоколадный милкшейк</h4>
+          <ul class="drink-options">
+            <li><b>300 ₽</b></li>
           </ul>
         </article>
       </div>
