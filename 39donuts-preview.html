@@ -826,12 +826,25 @@ gsap.from('footer .mega',{yPercent:60,opacity:0,duration:1.4,ease:'expo.out',scr
 // menu hover donut follows cursor
 if(desktop){
   const cd=document.querySelector('.cursor-donut');
+  let activeRow=null;
   const xTo=gsap.quickTo(cd,'x',{duration:.6,ease:'power3'}), yTo=gsap.quickTo(cd,'y',{duration:.6,ease:'power3'});
-  addEventListener('mousemove',e=>{xTo(e.clientX-110);yTo(e.clientY-110);});
-  document.querySelectorAll('.row').forEach(r=>{
-    r.addEventListener('mouseenter',()=>{cd.src=r.dataset.img;gsap.to(cd,{opacity:1,scale:1,rotate:'+=60',duration:.5,ease:'back.out(2)'});});
-    r.addEventListener('mouseleave',()=>gsap.to(cd,{opacity:0,scale:.4,duration:.3}));
-  });
+  function hideCursorDonut(){
+    activeRow=null;
+    gsap.killTweensOf(cd,'opacity,scale,rotation');
+    gsap.set(cd,{opacity:0,scale:.4});
+  }
+  function updateCursorDonut(e){
+    const row=document.elementFromPoint(e.clientX,e.clientY)?.closest('.menu .row');
+    if(document.querySelector('dialog[open]')||!row){if(activeRow)hideCursorDonut();return;}
+    xTo(e.clientX-110);yTo(e.clientY-110);
+    if(activeRow!==row){activeRow=row;cd.src=row.dataset.img||row.querySelector('img').src;gsap.to(cd,{opacity:1,scale:1,rotate:'+=60',duration:.5,ease:'back.out(2)',overwrite:'auto'});}
+  }
+  addEventListener('mousemove',updateCursorDonut);
+  addEventListener('click',hideCursorDonut,true);
+  addEventListener('scroll',hideCursorDonut,true);
+  addEventListener('blur',hideCursorDonut);
+  document.documentElement.addEventListener('mouseleave',hideCursorDonut);
+  document.addEventListener('visibilitychange',hideCursorDonut);
 }
 </script>
 
