@@ -49,7 +49,7 @@ a{color:inherit;text-decoration:none}
 .hero h1 .line>span{display:inline-block}
 .hero-donut-frame{position:absolute;z-index:3;left:50%;top:40.5%;transform:translateX(-50%)!important;width:min(88vw,110svh,1400px)}
 .hero-donut-frame,.hero-donut{animation:none!important;transition:none!important;translate:none!important;rotate:none!important;scale:none!important}
-.hero-donut{--hero-scroll-angle:0deg;transform:rotate(var(--hero-scroll-angle,0deg))!important;opacity:1!important;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(80,30,0,.35))}
+.hero-donut{--hero-scroll-angle:0deg;transform:rotate(calc(var(--hero-scroll-angle,0deg) + var(--hero-idle-angle,0deg)))!important;opacity:1!important;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(80,30,0,.35))}
 .floaty{translate:0 var(--pointer-y,0%);rotate:var(--idle-turn,0deg);position:absolute;z-index:1;filter:drop-shadow(0 18px 22px rgba(80,30,0,.28));will-change:transform}
 .floaty.front{z-index:4}
 .hero .floaty{pointer-events:none;width:clamp(88px,var(--float-size),210px)}
@@ -727,6 +727,21 @@ const hero=document.querySelector('.hero');
   const image=document.querySelector('.hero-donut');
   const section=document.querySelector('.hero');
   let angle=0, targetAngle=0, frame=0;
+  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+  let idleAngle=0, idleFrame=0, previousTime=0, isVisible=false;
+  function idleRotate(time){
+    if(!isVisible || document.hidden || motionPreference.matches){idleFrame=0;previousTime=0;return;}
+    if(previousTime) idleAngle=(idleAngle+Math.min(time-previousTime,50)*.004)%360;
+    previousTime=time;
+    image.style.setProperty('--hero-idle-angle',idleAngle+'deg');
+    idleFrame=requestAnimationFrame(idleRotate);
+  }
+  function syncIdleRotation(){
+    if(isVisible && !document.hidden && !motionPreference.matches && !idleFrame) idleFrame=requestAnimationFrame(idleRotate);
+  }
+  new IntersectionObserver(entries=>{isVisible=entries[0].isIntersecting;syncIdleRotation();}).observe(section);
+  document.addEventListener('visibilitychange',syncIdleRotation);
+  motionPreference.addEventListener('change',syncIdleRotation);
   function animateHeroRotation(){
     angle+=(targetAngle-angle)*.055;
     if(Math.abs(targetAngle-angle)<.02) angle=targetAngle;
