@@ -49,7 +49,7 @@ a{color:inherit;text-decoration:none}
 .hero h1 .line>span{display:inline-block}
 .hero-donut-frame{position:absolute;z-index:3;left:50%;top:40.5%;transform:translateX(-50%)!important;width:min(88vw,110svh,1400px)}
 .hero-donut-frame,.hero-donut{animation:none!important;transition:none!important;translate:none!important;rotate:none!important;scale:none!important}
-.hero-donut{--hero-scroll-angle:0deg;transition:opacity .45s ease!important;transform:rotate(var(--hero-scroll-angle,0deg))!important;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(80,30,0,.35))}
+.hero-donut{--hero-scroll-angle:0deg;transform:rotate(var(--hero-scroll-angle,0deg))!important;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(80,30,0,.35))}
 .floaty{translate:0 var(--pointer-y,0%);rotate:var(--idle-turn,0deg);position:absolute;z-index:1;filter:drop-shadow(0 18px 22px rgba(80,30,0,.28));will-change:transform}
 .floaty.front{z-index:4}
 .hero .floaty{pointer-events:none;width:clamp(88px,var(--float-size),210px)}
@@ -755,21 +755,6 @@ const hero=document.querySelector('.hero');
   const image=document.querySelector('.hero-donut');
   const section=document.querySelector('.hero');
   let angle=0, targetAngle=0, frame=0;
-  const slides=["img/pink.webp?v=2", "img/blue.webp?v=2", "img/chocring.webp?v=2", "img/strawberry.webp?v=2", "img/oreo.webp?v=2", "img/lotus.webp?v=2"];
-  const labels=['Розовый пончик','Синий пончик','Шоколадный ринг','Клубничный пончик','Орео пончик','Лотус пончик'];
-  let slide=0, timer=0, changing=false, visible=false;
-  slides.slice(1).forEach(src=>{const preload=new Image();preload.src=src;});
-  function scheduleSlide(){if(!visible || document.hidden || timer || changing)return;timer=setTimeout(changeSlide,5500);}
-  function changeSlide(){
-    timer=0;if(!visible || document.hidden)return;
-    changing=true;image.style.opacity='0';
-    setTimeout(()=>{
-      slide=(slide+1)%slides.length;image.src=slides[slide];image.alt=labels[slide];
-      image.style.opacity='1';changing=false;scheduleSlide();
-    },450);
-  }
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible){clearTimeout(timer);timer=0;}else scheduleSlide();}).observe(section);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);timer=0;}else scheduleSlide();});
 
 function animateHeroRotation(){
     angle+=(targetAngle-angle)*.055;
