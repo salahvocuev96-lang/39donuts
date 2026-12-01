@@ -388,9 +388,8 @@ section[id],footer[id]{scroll-margin-top:96px}
  .show .word div{line-height:1;text-align:center}
 }
 
-.lunch .bulgur-photo{max-width:400px;margin:26px auto 0}
-.lunch .bulgur-photo img{display:block;width:100%;height:auto;object-fit:contain}
-@media(max-width:900px){.lunch .bulgur-photo{width:min(80%,340px);margin:24px auto 0}}
+.lunch .img img.bulgur-photo{position:absolute;inset:auto;top:3%;right:2%;width:43%;height:auto;padding:0;object-fit:contain}
+@media(max-width:900px){.lunch .img img.bulgur-photo{width:42%;top:3%;right:2%}}
 </style>
 </head>
 <body>
@@ -718,7 +717,7 @@ section[id],footer[id]{scroll-margin-top:96px}
 </section>
 
 <section class="lunch" id="lunch">
-  <div class="img"><img src="img/lunch-transparent.png" alt="Чиабатта с курицей, сэндвич с лососем и боул с курицей" loading="lazy"></div>
+  <div class="img"><img src="img/lunch-transparent.png" alt="Чиабатта с курицей, сэндвич с лососем и боул с курицей" loading="lazy"><img class="bulgur-photo" src="img/bulgur-bowl.png" alt="Боул с булгуром" loading="lazy"></div>
   <div class="txt">
     <h2 class="display reveal">Не только<br><span>пончики</span></h2>
     <ul>
@@ -727,7 +726,6 @@ section[id],footer[id]{scroll-margin-top:96px}
       <li>Боул с курицей<b>350₽</b></li>
       <li>Боул с булгуром<b>350₽</b></li>
     </ul>
-    <div class="bulgur-photo"><img src="img/bulgur-bowl.png" alt="Боул с булгуром" loading="lazy"></div>
     <div class="mini"><img src="img/mini-cutout.webp" alt="Мини-пончики в коробке" loading="lazy"><p>Перекус на работу,<br>обед в дорогу —<br>соберём с собой</p></div>
   </div>
 </section>
