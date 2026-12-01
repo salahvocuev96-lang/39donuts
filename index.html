@@ -699,11 +699,25 @@ const desktop = matchMedia('(min-width: 901px)').matches;
 const idleTweens=[];
 const hero=document.querySelector('.hero');
 // Rotate only the image; the frame retains its original size and position.
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  gsap.to('.hero-donut',{
-    '--hero-scroll-angle':'180deg',ease:'none',
-    scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.7,once:false}
-  });
+// Smooth rotation follows document scrolling without changing the hero frame.
+{
+  const image=document.querySelector('.hero-donut');
+  const section=document.querySelector('.hero');
+  let angle=0, targetAngle=0, frame=0;
+  function animateHeroRotation(){
+    angle+=(targetAngle-angle)*.12;
+    if(Math.abs(targetAngle-angle)<.02) angle=targetAngle;
+    image.style.setProperty('--hero-scroll-angle',angle+'deg');
+    frame=angle===targetAngle?0:requestAnimationFrame(animateHeroRotation);
+  }
+  function updateHeroRotation(){
+    const top=section.getBoundingClientRect().top+window.scrollY;
+    targetAngle=Math.max(0,Math.min(1,(window.scrollY-top)/section.offsetHeight))*180;
+    if(!frame) frame=requestAnimationFrame(animateHeroRotation);
+  }
+  window.addEventListener('scroll',updateHeroRotation,{passive:true});
+  window.addEventListener('resize',updateHeroRotation);
+  updateHeroRotation();
 }
 let heroVisible=true;
 function syncHeroMotion(){
