@@ -329,9 +329,9 @@ section[id],footer[id]{scroll-margin-top:96px}
 .product-detail{grid-template-columns:1.05fr 1fr;align-items:stretch;padding:0;gap:0;min-height:440px}
 .product-visual{display:flex;align-items:center;justify-content:center;min-height:440px;padding:48px 30px;background:var(--purple);border-radius:0}
 .product-visual>img,.product-visual .drink-photo{height:min(340px,38vw)}
-.product-visual>img,.product-visual .drink-photo img{filter:drop-shadow(0 18px 22px #26133e55)}
+.product-visual>img,.product-visual .drink-photo img{filter:none;box-shadow:none;background:transparent}
 .product-copy{display:flex;flex-direction:column;justify-content:center;padding:72px 42px 44px;min-width:0}
-.product-copy::before{content:'39donuts';font:900 15px Unbounded,sans-serif;letter-spacing:-.7px;color:var(--purple);margin-bottom:26px}
+.product-brand{font:900 15px Unbounded,sans-serif;letter-spacing:-.7px;color:var(--purple);margin-bottom:26px}.product-brand span{color:var(--orange)}
 .product-copy h2{font-size:clamp(30px,3.8vw,48px);line-height:1.05;margin:0 0 25px;overflow-wrap:anywhere}
 .product-info{border-top:2px solid var(--ink);padding-top:18px}
 .product-price{font:700 29px Oswald,sans-serif;color:var(--purple)}
@@ -347,7 +347,7 @@ section[id],footer[id]{scroll-margin-top:96px}
  .product-visual{min-height:0;height:clamp(190px,32svh,260px);padding:24px;flex-shrink:0}
  .product-visual>img,.product-visual .drink-photo{height:100%;max-height:220px}
  .product-copy,.product-dialog--text .product-copy{padding:24px 24px 30px}
- .product-copy::before{font-size:13px;margin-bottom:14px}
+ .product-brand{font-size:13px;margin-bottom:14px}
  .product-copy h2{font-size:clamp(27px,8vw,36px);margin-bottom:18px}
  .product-info{padding-top:14px}
  .product-close{top:12px;right:12px}
@@ -940,7 +940,7 @@ if(desktop){
 <script>
 (()=>{
  const modal=document.createElement('dialog');modal.className='product-dialog';modal.setAttribute('aria-labelledby','product-title');
- modal.innerHTML='<button class="product-close" aria-label="Закрыть карточку товара" autofocus>×</button><div class="product-detail"><div class="product-visual"></div><div class="product-copy"><h2 id="product-title"></h2><div class="product-info"></div></div></div>';
+ modal.innerHTML='<button class="product-close" aria-label="Закрыть карточку товара" autofocus>×</button><div class="product-detail"><div class="product-visual"></div><div class="product-copy"><div class="product-brand">39<span>donuts</span></div><h2 id="product-title"></h2><div class="product-info"></div></div></div>';
  document.body.append(modal);
  let previousOverflow='',opener;
  function openProduct(el){
