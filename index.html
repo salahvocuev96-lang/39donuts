@@ -337,9 +337,16 @@ section[id],footer[id]{scroll-margin-top:96px}
 .drawer-close{border:1px solid var(--ink);background:var(--pink);color:var(--ink);width:48px;height:48px;border-radius:6px;font-size:30px;cursor:pointer}
 .drawer-links{display:grid;gap:0}
 .drawer-links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #2b1a1233;font:700 clamp(28px,6vw,40px)/1.15 Oswald,sans-serif;text-transform:uppercase;text-decoration:none;color:inherit}
-.drawer-links a::after{content:'↗';color:var(--purple)}
+
 .drawer-links a:hover,.drawer-links a:focus-visible{color:var(--purple)}
 @media(prefers-reduced-motion:reduce){.site-drawer[open]{animation:none}}
+@media(max-width:900px){
+ .site-drawer{width:50%;padding:20px 14px}
+ .drawer-head{justify-content:flex-end;margin-bottom:28px}
+ .drawer-brand{display:none}
+ .drawer-links{gap:12px}
+ .drawer-links a{padding:16px 10px;border:1px solid #2b1a1233;border-radius:6px;background:#fff1dc;font-size:clamp(19px,5.4vw,28px)}
+}
 </style>
 </head>
 <body>
