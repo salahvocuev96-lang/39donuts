@@ -720,21 +720,19 @@ gsap.registerPlugin(ScrollTrigger);
   const image=document.querySelector('.hero-donut');
   const section=document.querySelector('.hero');
   let angle=0, targetAngle=0, frame=0;
-  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
   let idleAngle=0, idleFrame=0, previousTime=0, isVisible=false;
   function idleRotate(time){
-    if(!isVisible || document.hidden || motionPreference.matches){idleFrame=0;previousTime=0;return;}
-    if(previousTime) idleAngle=(idleAngle+Math.min(time-previousTime,50)*.004)%360;
+    if(!isVisible || document.hidden){idleFrame=0;previousTime=0;return;}
+    if(previousTime) idleAngle=(idleAngle+(time-previousTime)*.005)%360;
     previousTime=time;
     image.style.setProperty('--hero-idle-angle',idleAngle+'deg');
     idleFrame=requestAnimationFrame(idleRotate);
   }
   function syncIdleRotation(){
-    if(isVisible && !document.hidden && !motionPreference.matches && !idleFrame) idleFrame=requestAnimationFrame(idleRotate);
+    if(isVisible && !document.hidden && !idleFrame) idleFrame=requestAnimationFrame(idleRotate);
   }
   new IntersectionObserver(entries=>{isVisible=entries[0].isIntersecting;syncIdleRotation();}).observe(section);
   document.addEventListener('visibilitychange',syncIdleRotation);
-  motionPreference.addEventListener('change',syncIdleRotation);
   function animateHeroRotation(){
     angle+=(targetAngle-angle)*.055;
     if(Math.abs(targetAngle-angle)<.02) angle=targetAngle;
