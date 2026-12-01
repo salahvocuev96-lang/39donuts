@@ -301,6 +301,19 @@ section[id],footer[id]{scroll-margin-top:96px}
 .lemonades img{height:clamp(103px,14vw,190px);filter:drop-shadow(0 8px 12px #24133e66)}
 .lemonades figcaption{font:700 clamp(19px,2vw,31px)/1.1 Oswald,sans-serif;margin:12px 0 8px;text-wrap:initial}
 @media(max-width:900px){.drinks .lemonades{grid-template-columns:repeat(2,minmax(0,1fr))}.lemonades img{height:clamp(110px,27vw,182px);filter:none}}
+.site-drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);height:100%;max-height:none;max-width:none;margin:0 0 0 auto;padding:32px 28px;background:var(--cream);color:var(--ink);border:0;border-left:3px solid var(--ink);z-index:1000;overflow:auto;box-shadow:-20px 0 70px #2b1a1233}
+.site-drawer::backdrop{background:#2b1a1277;backdrop-filter:blur(4px)}
+.site-drawer[open]{animation:drawer-enter .3s ease-out}
+@keyframes drawer-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:48px}
+.drawer-brand{font-family:Unbounded,sans-serif;font-weight:900;font-size:23px;color:var(--purple)}
+.drawer-brand span{color:var(--orange)}
+.drawer-close{border:1px solid var(--ink);background:var(--pink);color:var(--ink);width:48px;height:48px;border-radius:6px;font-size:30px;cursor:pointer}
+.drawer-links{display:grid;gap:0}
+.drawer-links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #2b1a1233;font:700 clamp(28px,6vw,40px)/1.15 Oswald,sans-serif;text-transform:uppercase;text-decoration:none;color:inherit}
+.drawer-links a::after{content:'↗';color:var(--purple)}
+.drawer-links a:hover,.drawer-links a:focus-visible{color:var(--purple)}
+@media(prefers-reduced-motion:reduce){.site-drawer[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -315,7 +328,7 @@ section[id],footer[id]{scroll-margin-top:96px}
   <a href="#" class="logo"><b>39</b><span>donuts</span></a>
   <div class="nav-cta">
     <a class="btn" href="https://wa.me/79288889971" target="_blank" rel="noopener"><span>Заказать</span></a>
-    <a class="btn ghost" href="#menu" aria-label="Меню"><span>☰</span></a>
+    <button class="btn ghost" type="button" aria-label="Открыть навигацию" aria-controls="site-drawer" aria-expanded="false"><span>☰</span></button>
   </div>
 </nav>
 
@@ -901,6 +914,23 @@ if(desktop){
  modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
  modal.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;opener?.focus({preventScroll:true});});
 })();
+</script>
+<dialog class="site-drawer" id="site-drawer" aria-label="Навигация по сайту">
+  <div class="drawer-head"><div class="drawer-brand">39<span>donuts</span></div><button class="drawer-close" type="button" aria-label="Закрыть навигацию">×</button></div>
+  <nav class="drawer-links" aria-label="Основные разделы"><a href="#menu">Меню</a><a href="#drinks">Напитки</a><a href="#story">О нас</a><a href="#contacts">Контакты</a></nav>
+</dialog>
+<script>
+{
+ const drawer=document.getElementById('site-drawer');
+ const opener=document.querySelector('[aria-controls="site-drawer"]');
+ let previousOverflow='';
+ function closeDrawer(){drawer.close();}
+ opener.addEventListener('click',()=>{previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';opener.setAttribute('aria-expanded','true');drawer.showModal();});
+ drawer.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;opener.setAttribute('aria-expanded','false');opener.focus({preventScroll:true});});
+ drawer.querySelector('.drawer-close').addEventListener('click',closeDrawer);
+ drawer.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeDrawer));
+ drawer.addEventListener('click',event=>{const box=drawer.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)closeDrawer();});
+}
 </script>
 </body>
 </html>
