@@ -983,7 +983,7 @@ if(desktop){
   if(description){let p=document.createElement('p');p.textContent=description;info.append(p);}
   opener=el;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';modal.showModal();
  }
- const products=document.querySelectorAll('.menu .row,.drink-card,.lemonades figure,.season figure,.drink-extra-list li,.lunch .txt li');
+ const products=document.querySelectorAll('.menu .row,.drink-card,.lemonades figure,.drink-extra-list li,.lunch .txt li');
  products.forEach(el=>{el.setAttribute('data-product-open','');el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-label','Подробнее: '+(el.querySelector('.n,h4,figcaption')?.textContent||el.textContent||el.alt).trim());el.addEventListener('click',()=>openProduct(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(el);}});});
  modal.querySelector('.product-close').addEventListener('click',()=>modal.close());
  modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
