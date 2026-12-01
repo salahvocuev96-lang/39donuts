@@ -388,8 +388,10 @@ section[id],footer[id]{scroll-margin-top:96px}
  .show .word div{line-height:1;text-align:center}
 }
 
-.lunch .img img.bulgur-photo{position:absolute;inset:auto;top:3%;right:2%;width:43%;height:auto;padding:0;object-fit:contain}
-@media(max-width:900px){.lunch .img img.bulgur-photo{width:42%;top:3%;right:2%}}
+.lunch .img{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);padding:clamp(30px,5vw,70px) clamp(18px,3vw,42px)}
+.lunch .img img{position:static;inset:auto;width:100%;height:auto;padding:0;object-fit:contain}
+.lunch .img img.bulgur-photo{position:static;width:min(88%,440px);height:auto;padding:0;align-self:center}
+@media(max-width:900px){.lunch .img{height:auto;min-height:0;padding:40px 20px 10px;gap:14px}.lunch .img img{width:min(100%,520px)}.lunch .img img.bulgur-photo{width:min(82%,380px)}}
 </style>
 </head>
 <body>
