@@ -378,6 +378,14 @@ section[id],footer[id]{scroll-margin-top:96px}
  .product-info{padding-top:14px}
  .product-close{top:12px;right:12px}
 }
+
+/* Showcase sizing and readable flavor names on small screens. */
+@media (min-width:901px){.show{--s:min(50vh,44vw,500px)}}
+@media (max-width:900px){
+ .show{--s:min(78vw,44svh)}
+ .show .word{inset:auto 12px auto;top:calc(50% - var(--s)/2 - 66px);height:52px;z-index:2}
+ .show .word div{font-size:clamp(34px,10vw,54px)!important;line-height:1;text-align:center}
+}
 </style>
 </head>
 <body>
