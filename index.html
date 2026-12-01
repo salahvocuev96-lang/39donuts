@@ -705,14 +705,14 @@ const hero=document.querySelector('.hero');
   const section=document.querySelector('.hero');
   let angle=0, targetAngle=0, frame=0;
   function animateHeroRotation(){
-    angle+=(targetAngle-angle)*.12;
+    angle+=(targetAngle-angle)*.055;
     if(Math.abs(targetAngle-angle)<.02) angle=targetAngle;
     image.style.setProperty('--hero-scroll-angle',angle+'deg');
     frame=angle===targetAngle?0:requestAnimationFrame(animateHeroRotation);
   }
   function updateHeroRotation(){
     const top=section.getBoundingClientRect().top+window.scrollY;
-    targetAngle=Math.max(0,Math.min(1,(window.scrollY-top)/section.offsetHeight))*180;
+    targetAngle=Math.max(0,Math.min(1,(window.scrollY-top)/section.offsetHeight))*65;
     if(!frame) frame=requestAnimationFrame(animateHeroRotation);
   }
   window.addEventListener('scroll',updateHeroRotation,{passive:true});
